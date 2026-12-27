@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OAuth 文档 | AtomGit 帮助文档 · 开源协作工具链文档汇总</title>
+<meta name="description" content="GitCode OpenAPI 接口文档">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="目录">☰</button>
+  <a class="brand" href="../index.html">开源协作工具链文档汇总</a>
+  <button class="search-btn" id="searchBtn" aria-label="搜索">搜索</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><h4>导航</h4><a href="../index.html">首页</a>
+<h4>GitHub 工具链</h4>
+<a href="../pages/github-gh-help.html">gh CLI 完整帮助</a>
+<a href="../pages/github-cli.html">GitHub CLI 概览</a>
+<a href="../pages/github-auth.html">管理个人访问令牌 - GitHub 文档</a>
+<h4>GitHub REST API</h4>
+<a href="../pages/github-rest-index.html">GitHub REST API 文档 - GitHub 文档</a>
+<a href="../pages/github-rest-auth.html">对 REST API 进行身份验证 - GitHub 文档</a>
+<a href="../pages/github-rest-repos.html">REST · 仓库 Repos</a>
+<a href="../pages/github-rest-contents.html">REST · 仓库内容 Contents</a>
+<a href="../pages/github-rest-releases.html">REST · Releases</a>
+<h4>Pages & Actions</h4>
+<a href="../pages/github-pages-index.html">GitHub Pages 概览</a>
+<a href="../pages/github-actions.html">GitHub Actions 工作流</a>
+<h4>AtomGit / GitCode 工具链</h4>
+<a href="../pages/atomgit-ag-help.html">ag CLI 完整帮助</a>
+<a href="../pages/atomgit-start.html">产品介绍 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-help-home.html">GitCode 帮助中心</a>
+<h4>AtomGit API 接口</h4>
+<a href="../pages/atomgit-apis.html">GitCode API 文档入口</a>
+<a href="../pages/atomgit-api-doc.html">OpenAPI 使用入门</a>
+<a href="../pages/atomgit-api-get-api-v-5-org-owner-kanban-list.html">获取组织看板列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-orgs-org-repos.html">获取组织项目列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-branches.html">获取项目所有分支 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-commits.html">获取仓库所有提交 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-hooks.html">列出仓库的WebHooks</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-milestones.html">获取仓库所有里程碑 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-pulls.html">获取项目Pull Request列表</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-tags.html">列出项目所有的tags | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-search-users.html">搜索用户 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-user-username-starred.html">列出用户 star 了的仓库</a>
+<a href="../pages/atomgit-api-get-api-v-8-enterprises-enterprise-members-username.html">获取企业的一个成员 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-index.html">gitcode-docs-5.0 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-oauth.html" class="on">OAuth 文档 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-chat-completions.html">文本生成 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-orgs-org-repos.html">创建仓库 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-issues.html">创建Issue | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-ai-review-skills.html">添加项目 AI Review Skill</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-discuss.html">创建仓库讨论 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-releases.html">创建仓库Release | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-8-repos-owner-repo-actions-runs-run-id-stop.html">停止运行中的流水线实例 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-collaborators-username.html">添加项目成员或更新项目成员权限</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-project-labels.html">替换所有仓库标签 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-release_.html">OpenAPI 更新记录</a></aside>
+  <main class="content">
+    <div class="crumb">AtomGit API 接口 / OAuth 文档 | AtomGit 帮助文档</div>
+    <article class="doc">
+<div><div><div><div><article><div></div><div><div><div><header><h1>OAuth 文档</h1></header>
+<h2>1. 认证接口<a href="#1-认证接口">​</a></h2>
+<h3>请求<a href="#请求">​</a></h3>
+<p><code>GET https://gitcode.com/oauth/authorize?client_id={client_id}&amp;redirect_uri={redirect_uri}&amp;response_type=code&amp;scope={scope}&amp;state={state}&amp;prompt={prompt}</code></p>
+<table class="tbl"><thead><tr><th>参数名</th><th>描述</th><th>类型</th><th>数据类型</th></tr></thead><tbody><tr><td>client_id*</td><td>注册的客户端 ID</td><td>query</td><td>string</td></tr><tr><td>redirect_uri*</td><td>授权后的url</td><td>query</td><td>string</td></tr><tr><td>scope</td><td>权限范围</td><td>query</td><td>string</td></tr><tr><td>state</td><td>随机字符串,<br/>用于防止跨站点请求伪造攻击</td><td>query</td><td>string</td></tr><tr><td>prompt</td><td>login: 强制用户重新登录后再授权；consent: 强制用户重新确认授权</td><td>query</td><td>string</td></tr></tbody></table>
+<h2>2. 重定向<a href="#2-重定向">​</a></h2>
+<p>如果用户接受你的授权，GitCode 会重定向回您的网站，携带code参数以及你在上一步中在参数中提供的状态state。如果状态不匹配，则说明是第三方创建了请求，需要中止该过程。</p>
+<p><code>GET {redirect_uri}?code={code}&amp;state={state}</code></p>
+<h2>3. 获取授权token<a href="#3-获取授权token">​</a></h2>
+<p><code>POST https://gitcode.com/oauth/token?grant_type=authorization_code&amp;code={code}&amp;client_id={client_id}&amp;client_secret={client_secret}</code></p>
+<table class="tbl"><thead><tr><th>参数名</th><th>描述</th><th>类型</th><th>数据类型</th></tr></thead><tbody><tr><td>grant_type</td><td>授权码模式</td><td>query</td><td>authorization_code</td></tr><tr><td>code*</td><td>授权码</td><td>query</td><td>string</td></tr><tr><td>client_id*</td><td>注册的客户端 ID</td><td>query</td><td>string</td></tr><tr><td>client_secret*</td><td>注册的客户端密钥</td><td>form-data</td><td>string</td></tr></tbody></table>
+<h3>响应<a href="#响应">​</a></h3>
+<div><div><pre><code><span><span>{</span><span></span><br/></span><span><span>    </span><span>"access_token"</span><span>:</span><span> </span><span>"eyPZPVNfsibj9tap_ibj3t3p"</span><span>,</span><span></span><br/></span><span><span>    </span><span>"expires_in"</span><span>:</span><span> </span><span>1296000</span><span>,</span><span></span><br/></span><span><span>    </span><span>"refresh_token"</span><span>:</span><span> </span><span>"b77ced3aee884348852160deab3697a1"</span><span>,</span><span></span><br/></span><span><span>    </span><span>"scope"</span><span>:</span><span> </span><span>"all_user all_key all_groups all_projects all_pr all_issue all_note all_hook all_repository"</span><span>,</span><span></span><br/></span><span><span>    </span><span>"created_at"</span><span>:</span><span> </span><span>"2024-04-20T09:07:59.889Z"</span><span></span><br/></span><span><span></span><span>}</span><br/></span></code></pre><div></div></div></div>
+<h2>4. 使用访问令牌访问用户信息API<a href="#4-使用访问令牌访问用户信息api">​</a></h2>
+<div><div><pre><code><span><span>Authorization: Bearer {access_token}</span><br/></span><span><span>GET https://api.gitcode.com/api/v5/user</span><br/></span></code></pre><div></div></div></div>
+<h2>5. 刷新access_token<a href="#5-刷新access_token">​</a></h2>
+<p><code>POST https://gitcode.com/oauth/token?grant_type=refresh_token&amp;refresh_token={refresh_token}</code></p></div></div></div><div><div></div></div></article><div><div></div></div></div></div><div><div><ul><li><a href="#1-认证接口">1. 认证接口</a><ul><li><a href="#请求">请求</a></li></ul></li><li><a href="#2-重定向">2. 重定向</a></li><li><a href="#3-获取授权token">3. 获取授权token</a><ul><li><a href="#响应">响应</a></li></ul></li><li><a href="#4-使用访问令牌访问用户信息api">4. 使用访问令牌访问用户信息API</a></li><li><a href="#5-刷新access_token">5. 刷新access_token</a></li></ul></div></div></div></div>
+    </article>
+    <div class="srcbar">原文来源：<a href="https://docs.gitcode.com/docs/apis/oauth" target="_blank" rel="noopener">https://docs.gitcode.com/docs/apis/oauth</a></div>
+    <footer class="foot">开源协作工具链文档汇总 · 由 Marvis 自动汇总生成</footer>
+  </main>
+</div>
+<div class="mask" id="mask"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

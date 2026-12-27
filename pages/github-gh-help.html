@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>gh CLI 完整帮助 · 开源协作工具链文档汇总</title>
+<meta name="description" content="GitHub CLI 2.108.0 全部子命令与参数速查">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="目录">☰</button>
+  <a class="brand" href="../index.html">开源协作工具链文档汇总</a>
+  <button class="search-btn" id="searchBtn" aria-label="搜索">搜索</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><h4>导航</h4><a href="../index.html">首页</a>
+<h4>GitHub 工具链</h4>
+<a href="../pages/github-gh-help.html" class="on">gh CLI 完整帮助</a>
+<a href="../pages/github-cli.html">GitHub CLI 概览</a>
+<a href="../pages/github-auth.html">管理个人访问令牌 - GitHub 文档</a>
+<h4>GitHub REST API</h4>
+<a href="../pages/github-rest-index.html">GitHub REST API 文档 - GitHub 文档</a>
+<a href="../pages/github-rest-auth.html">对 REST API 进行身份验证 - GitHub 文档</a>
+<a href="../pages/github-rest-repos.html">REST · 仓库 Repos</a>
+<a href="../pages/github-rest-contents.html">REST · 仓库内容 Contents</a>
+<a href="../pages/github-rest-releases.html">REST · Releases</a>
+<h4>Pages & Actions</h4>
+<a href="../pages/github-pages-index.html">GitHub Pages 概览</a>
+<a href="../pages/github-actions.html">GitHub Actions 工作流</a>
+<h4>AtomGit / GitCode 工具链</h4>
+<a href="../pages/atomgit-ag-help.html">ag CLI 完整帮助</a>
+<a href="../pages/atomgit-start.html">产品介绍 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-help-home.html">GitCode 帮助中心</a>
+<h4>AtomGit API 接口</h4>
+<a href="../pages/atomgit-apis.html">GitCode API 文档入口</a>
+<a href="../pages/atomgit-api-doc.html">OpenAPI 使用入门</a>
+<a href="../pages/atomgit-api-get-api-v-5-org-owner-kanban-list.html">获取组织看板列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-orgs-org-repos.html">获取组织项目列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-branches.html">获取项目所有分支 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-commits.html">获取仓库所有提交 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-hooks.html">列出仓库的WebHooks</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-milestones.html">获取仓库所有里程碑 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-pulls.html">获取项目Pull Request列表</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-tags.html">列出项目所有的tags | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-search-users.html">搜索用户 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-user-username-starred.html">列出用户 star 了的仓库</a>
+<a href="../pages/atomgit-api-get-api-v-8-enterprises-enterprise-members-username.html">获取企业的一个成员 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-index.html">gitcode-docs-5.0 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-oauth.html">OAuth 文档 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-chat-completions.html">文本生成 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-orgs-org-repos.html">创建仓库 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-issues.html">创建Issue | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-ai-review-skills.html">添加项目 AI Review Skill</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-discuss.html">创建仓库讨论 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-releases.html">创建仓库Release | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-8-repos-owner-repo-actions-runs-run-id-stop.html">停止运行中的流水线实例 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-collaborators-username.html">添加项目成员或更新项目成员权限</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-project-labels.html">替换所有仓库标签 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-release_.html">OpenAPI 更新记录</a></aside>
+  <main class="content">
+    <div class="crumb">GitHub 工具链 / gh CLI 完整帮助</div>
+    <article class="doc">
+<pre class="raw"># GitHub CLI (gh) 命令手册 - v2.108.0
+
+Work seamlessly with GitHub from the command line.
+
+USAGE
+  gh &lt;command&gt; &lt;subcommand&gt; [flags]
+
+CORE COMMANDS
+  auth:          Authenticate gh and git with GitHub
+  browse:        Open repositories, issues, pull requests, and more in the browser
+  codespace:     Connect to and manage codespaces
+  discussion:    Work with GitHub Discussions (preview)
+  gist:          Manage gists
+  issue:         Manage issues
+  org:           Manage organizations
+  pr:            Manage pull requests
+  project:       Work with GitHub Projects.
+  release:       Manage releases
+  repo:          Manage repositories
+  skill:         Install and manage agent skills (preview)
+
+GITHUB ACTIONS COMMANDS
+  cache:         Manage GitHub Actions caches
+  run:           View details about workflow runs
+  workflow:      View details about GitHub Actions workflows
+
+ALIAS COMMANDS
+  co:            Alias for &quot;pr checkout&quot;
+
+ADDITIONAL COMMANDS
+  agent-task:    Work with agent tasks (preview)
+  alias:         Create command shortcuts
+  api:           Make an authenticated GitHub API request
+  attestation:   Work with artifact attestations
+  completion:    Generate shell completion scripts
+  config:        Manage configuration for gh
+  copilot:       Run the GitHub Copilot CLI (preview)
+  event:         Listen to GitHub events (preview)
+  extension:     Manage gh extensions
+  gpg-key:       Manage GPG keys
+  label:         Manage labels
+  licenses:      View third-party license information
+  preview:       Execute previews for gh features
+  ruleset:       View info about repo rulesets
+  search:        Search for repositories, issues, and pull requests
+  secret:        Manage GitHub secrets
+  ssh-key:       Manage SSH keys
+  status:        Print information about relevant issues, pull requests, and notifications across repositories
+  variable:      Manage GitHub Actions variables
+
+HELP TOPICS
+  accessibility: Learn about GitHub CLI&#x27;s accessibility experiences
+  actions:       Learn about working with GitHub Actions
+  environment:   Environment variables that can be used with gh
+  exit-codes:    Exit codes used by gh
+  formatting:    Formatting options for JSON data exported from gh
+  mintty:        Information about using gh with MinTTY
+  reference:     A comprehensive reference of all gh commands
+  telemetry:     Information about telemetry in gh
+
+FLAGS
+  --help[=true|false]      Show help for command
+  --version[=true|false]   Show gh version
+
+EXAMPLES
+  $ gh issue create
+  $ gh repo clone cli/cli
+  $ gh pr checkout 321
+
+LEARN MORE
+  Use `gh &lt;command&gt; &lt;subcommand&gt; --help` for more information about a command.
+  Read the manual at https://cli.github.com/manual
+  Learn about exit codes using `gh help exit-codes`
+  Learn about accessibility experiences using `gh help accessibility`
+
+
+======== 子命令帮助 ========
+
+########## gh auth ##########
+Authenticate gh and git with GitHub
+
+USAGE
+  gh auth &lt;command&gt; [flags]
+
+AVAILABLE COMMANDS
+  login:         Log in to a GitHub account
+  logout:        Log out of a GitHub account
+  refresh:       Refresh stored authentication credentials
+  setup-git:     Setup git with GitHub CLI
+  status:        Display active account and authentication state on each known GitHub host
+  switch:        Switch active GitHub account
+  token:         Print the authentication token gh uses for a hostname and account
+
+INHERITED FLAGS
+  --help[=true|false]   Show help for command
+
+LEARN MORE
+  Use `gh &lt;command&gt; &lt;subcommand&gt; --help` for more information about a command.
+  Read the manual at https://cli.github.com/manual
+  Learn about exit codes using `gh help exit-codes`
+  Learn about accessibility experiences using `gh help accessibility`
+
+
+########## gh repo ##########
+Work with GitHub repositories.
+
+USAGE
+  gh repo &lt;command&gt; [flags]
+
+GENERAL COMMANDS
+  create:        Create a new repository
+  list:          List repositories owned by user or organization
+
+TARGETED COMMANDS
+  archive:       Archive a repository
+  autolink:      Manage autolink references
+  clone:         Clone a repository locally
+  delete:        Delete a repository
+  deploy-key:    Manage deploy keys in a repository
+  edit:          Edit repository settings
+  fork:          Create a fork of a repository
+  gitignore:     List and view available repository gitignore templates
+  license:       Explore repository licenses
+  read-dir:      List a directory in a repository (preview)
+  read-file:     Read a file from a repository (preview)
+  rename:        Rename a repository
+  set-default:   Configure default repository for this directory
+  sync:          Sync a repository
+  unarchive:     Unarchive a repository
+  view:          View a repository
+
+INHERITED FLAGS
+  --help[=true|false]   Show help for command
+
+ARGUMENTS
+  A repository can be supplied as an argument in any of the following formats:
+  - &quot;OWNER/REPO&quot;
+  - by URL, e.g. &quot;https://github.com/OWNER/REPO&quot;
+
+EXAMPLES
+  $ gh repo create
+  $ gh repo clone cli/cli
+  $ gh repo view --web
+
+
+########## gh release ##########
+Manage releases
+
+USAGE
+  gh release &lt;command&gt; [flags]
+
+GENERAL COMMANDS
+  create:        Create a new release
+  list:          List releases in a repository
+
+TARGETED COMMANDS
+  delete:        Delete a release
+  delete-asset:  Delete an asset from a release
+  download:      Download release assets
+  edit:          Edit a release
+  upload:        Upload assets to a release
+  verify:        Verify the attestation for a release
+  verify-asset:  Verify that a given asset originated from a release
+  view:          View information about a release
+
+FLAGS
+  -R, --repo [HOST/]OWNER/REPO   Select another repository using the [HOST/]OWNER/REPO format
+
+INHERITED FLAGS
+  --help[=true|false]   Show help for command
+
+LEARN MORE
+  Use `gh &lt;command&gt; &lt;subcommand&gt; --help` for more information about a command.
+  Read the manual at https://cli.github.com/manual
+  Learn about exit codes using `gh help exit-codes`
+  Learn about accessibility experiences using `gh help accessibility`
+
+
+########## gh pr ##########
+Work with GitHub pull requests.
+
+To wait for a pull request on `github.com` to be reviewed, merged, or closed, use `gh event listen` instead of polling.
+Changes made before the listener starts are not reported, so read the pull request once it is listening.
+
+
+USAGE
+  gh pr &lt;command&gt; [flags]
+
+GENERAL COMMANDS
+  create:        Create a pull request
+  list:          List pull requests in a repository
+  status:        Show status of relevant pull requests
+
+TARGETED COMMANDS
+  checkout:      Check out a pull request in git
+  checks:        Show CI status for a single pull request
+  close:         Close a pull request
+  comment:       Add a comment to a pull request
+  diff:          View changes in a pull request
+  edit:          Edit a pull request
+  lock:          Lock pull request conversation
+  merge:         Merge a pull request
+  ready:         Mark a pull request as ready for review
+  reopen:        Reopen a pull request
+  revert:        Revert a pull request
+  review:        Add a review to a pull request
+  unlock:        Unlock pull request conversation
+  update-branch: Update a pull request branch
+  view:          View a pull request
+
+FLAGS
+  -R, --repo [HOST/]OWNER/REPO   Select another repository using the [HOST/]OWNER/REPO format
+
+INHERITED FLAGS
+  --help[=true|false]   Show help for command
+
+ARGUMENTS
+  A pull request can be supplied as argument in any of the following formats:
+  - by number, e.g. &quot;123&quot;;
+
+########## gh issue ##########
+Work with GitHub issues.
+
+USAGE
+  gh issue &lt;command&gt; [flags]
+
+GENERAL COMMANDS
+  create:        Create a new issue
+  list:          List issues in a repository
+  status:        Show status of relevant issues
+
+TARGETED COMMANDS
+  artifact:      Work with issue artifacts (preview)
+  close:         Close issue
+  comment:       Add a comment to an issue
+  delete:        Delete issue
+  develop:       Manage linked branches for an issue
+  edit:          Edit issues
+  lock:          Lock issue conversation
+  pin:           Pin an issue
+  reopen:        Reopen issue
+  transfer:      Transfer issue to another repository
+  unlock:        Unlock issue conversation
+  unpin:         Unpin an issue
+  view:          View an issue
+
+FLAGS
+  -R, --repo [HOST/]OWNER/REPO   Select another repository using the [HOST/]OWNER/REPO format
+
+INHERITED FLAGS
+  --help[=true|false]   Show help for command
+
+ARGUMENTS
+  An issue can be supplied as argument in any of the following formats:
+  - by number, e.g. &quot;123&quot;; or
+  - by URL, e.g. &quot;https://github.com/OWNER/REPO/issues/123&quot;.
+
+EXAMPLES
+  $ gh issue list
+  $ gh issue create --label bug
+  $ gh issue view 123 --web
+
+########## gh workflow ##########
+List, view, and run workflows in GitHub Actions.
+
+USAGE
+  gh workflow &lt;command&gt; [flags]
+
+AVAILABLE COMMANDS
+  disable:       Disable a workflow
+  enable:        Enable a workflow
+  list:          List workflows
+  run:           Run a workflow by creating a workflow_dispatch event
+  view:          View the summary of a workflow
+
+FLAGS
+  -R, --repo [HOST/]OWNER/REPO   Select another repository using the [HOST/]OWNER/REPO format
+
+INHERITED FLAGS
+  --help[=true|false]   Show help for command
+
+LEARN MORE
+  Use `gh &lt;command&gt; &lt;subcommand&gt; --help` for more information about a command.
+  Read the manual at https://cli.github.com/manual
+  Learn about exit codes using `gh help exit-codes`
+  Learn about accessibility experiences using `gh help accessibility`
+
+
+########## gh run ##########
+List, view, and watch recent workflow runs from GitHub Actions.
+
+USAGE
+  gh run &lt;command&gt; [flags]
+
+AVAILABLE COMMANDS
+  cancel:        Cancel a workflow run
+  delete:        Delete a workflow run
+  download:      Download artifacts generated by a workflow run
+  list:          List recent workflow runs
+  rerun:         Rerun a run
+  view:          View a summary of a workflow run
+  watch:         Watch a run until it completes, showing its progress
+
+FLAGS
+  -R, --repo [HOST/]OWNER/REPO   Select another repository using the [HOST/]OWNER/REPO format
+
+INHERITED FLAGS
+  --help[=true|false]   Show help for command
+
+LEARN MORE
+  Use `gh &lt;command&gt; &lt;subcommand&gt; --help` for more information about a command.
+  Read the manual at https://cli.github.com/manual
+  Learn about exit codes using `gh help exit-codes`
+  Learn about accessibility experiences using `gh help accessibility`
+
+
+########## gh api ##########
+Makes an authenticated HTTP request to the GitHub API and prints the response.
+
+The endpoint argument should either be a path of a GitHub API v3 endpoint, or
+`graphql` to access the GitHub API v4.
+
+Placeholder values `{owner}`, `{repo}`, and `{branch}` in the endpoint
+argument will get replaced with values from the repository of the current
+directory or the repository specified in the `GH_REPO` environment variable.
+Note that in some shells, for example PowerShell, you may need to enclose
+any value that contains `{...}` in quotes to prevent the shell from
+applying special meaning to curly braces.
+
+The `-p/--preview` flag enables opting into previews, which are feature-flagged,
+experimental API endpoints or behaviors. The API expects opt-in via the `Accept`
+header with format `application/vnd.github.&lt;preview-name&gt;-preview+json` and this
+command facilitates that via `--preview &lt;preview-name&gt;`. To send a request for
+the corsair and scarlet witch previews, you could use `-p corsair,scarlet-witch`
+or `--preview corsair --preview scarlet-witch`.
+
+The default HTTP request method is `GET` normally and `POST` if any parameters
+were added. Override the method with `--method`.
+
+Pass one or more `-f/--raw-field` values in `key=value` format to add static string
+parameters to the request payload. To add non-string or placeholder-determined values, see
+`-F/--field` below. Note that adding request parameters will automatically switch the
+request method to `POST`. To send the parameters as a `GET` query string instead, use
+`--method GET`.
+
+The `-F/--field` flag has magic type conversion based on the format of the value:
+
+- literal values `true`, `false`, `null`, and integer numbers get converted to
+  appropriate JSON types;
+- placeholder values `{owner}`, `{repo}`, and `{branch}` get populated with values
+  from the repository of the current directory;
+- if the value starts with `@`, the rest of the value is interpreted as a
+  filename to read the value from. Pass `-` to read from standard input.
+
+For GraphQL requests, all fields other than `query` and `operationName` are
+interpreted as GraphQL variables.
+
+
+########## gh gist ##########
+Work with GitHub gists.
+
+USAGE
+  gh gist &lt;command&gt; [flags]
+
+AVAILABLE COMMANDS
+  clone:         Clone a gist locally
+  create:        Create a new gist
+  delete:        Delete a gist
+  edit:          Edit one of your gists
+  list:          List your gists
+  rename:        Rename a file in a gist
+  view:          View a gist
+
+INHERITED FLAGS
+  --help[=true|false]   Show help for command
+
+ARGUMENTS
+  A gist can be supplied as argument in either of the following formats:
+  - by ID, e.g. 5b0e0062eb8e9654adad7bb1d81cc75f
+  - by URL, e.g. &quot;https://gist.github.com/OWNER/5b0e0062eb8e9654adad7bb1d81cc75f&quot;
+
+LEARN MORE
+  Use `gh &lt;command&gt; &lt;subcommand&gt; --help` for more information about a command.
+  Read the manual at https://cli.github.com/manual
+  Learn about exit codes using `gh help exit-codes`
+  Learn about accessibility experiences using `gh help accessibility`
+
+
+########## gh search ##########
+Search across all of GitHub.
+
+Excluding search results that match a qualifier
+
+In a browser, the GitHub search syntax supports excluding results that match a search qualifier
+by prefixing the qualifier with a hyphen. For example, to search for issues that
+do not have the label &quot;bug&quot;, you would use `-label:bug` as a search qualifier.
+
+`gh` supports this syntax in `gh search` as well, but it requires extra
+command line arguments to avoid the hyphen being interpreted as a command line flag because it begins with a hyphen.
+
+On Unix-like systems, you can use the `--` argument to indicate that
+the arguments that follow are not a flag, but rather a query string. For example:
+
+$ gh search issues -- &quot;my-search-query -label:bug&quot;
+
+On PowerShell, you must use both the `--%` argument and the `--` argument to
+produce the same effect. For example:
+
+$ gh --% search issues -- &quot;my search query -label:bug&quot;
+
+See the following for more information:
+- GitHub search syntax: &lt;https://docs.github.com/en/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax#exclude-results-that-match-a-qualifier&gt;
+- The PowerShell stop parse flag `--%`: &lt;https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_parsing?view=powershell-7.5#the-stop-parsing-token&gt;
+- The Unix-like `--` argument: &lt;https://www.gnu.org/software/bash/manual/bash.html#Shell-Builtin-Commands-1&gt;
+
+
+USAGE
+  gh search &lt;command&gt; [flags]
+
+AVAILABLE COMMANDS
+  code:          Search within code
+  commits:       Search for commits
+  issues:        Search for issues
+  prs:           Search for pull requests
+  repos:         Search for repositories
+
+INHERITED FLAGS
+  --help[=true|false]   Show help for command
+
+
+########## gh config ##########
+Display or change configuration settings for gh.
+
+Current respected settings:
+- `api_host`: experimental: the hostname to use when making API requests for a GitHub host. Note: this is not a security boundary and requests to the canonical host will remain authenticated
+- `git_protocol`: the protocol to use for git clone and push operations `{https | ssh}` (default `https`)
+- `editor`: the text editor program to use for authoring text
+- `prompt`: toggle interactive prompting in the terminal `{enabled | disabled}` (default `enabled`)
+- `prefer_editor_prompt`: toggle preference for editor-based interactive prompting in the terminal `{enabled | disabled}` (default `disabled`)
+- `expiring_credentials`: toggle preference for expiring credentials that gh refreshes automatically when logging in `{enabled | disabled}` (default `enabled`)
+- `refresh_log_path`: the file, or the directory to hold refresh.log, where gh keeps a local log of token refresh attempts to help diagnose sign-in problems; the log is off when empty
+- `pager`: the terminal pager program to send standard output to
+- `http_unix_socket`: the path to a Unix socket through which to make an HTTP connection
+- `browser`: the web browser to use for opening URLs
+- `clipboard`: whether to copy one-time OAuth device codes to the clipboard `{enabled | disabled}` (default `enabled`)
+- `color_labels`: whether to display labels using their RGB hex color codes in terminals that support truecolor `{enabled | disabled}` (default `disabled`)
+- `accessible_colors`: whether customizable, 4-bit accessible colors should be used `{enabled | disabled}` (default `disabled`)
+- `accessible_prompter`: whether an accessible prompter should be used `{enabled | disabled}` (default `disabled`)
+- `spinner`: whether to use an animated spinner as a progress indicator `{enabled | disabled}` (default `enabled`)
+- `telemetry`: whether telemetry is enabled, disabled, or logging `{enabled | disabled | log}` (default `enabled`)
+
+
+USAGE
+  gh config &lt;command&gt; [flags]
+
+AVAILABLE COMMANDS
+  clear-cache:   Clear the cli cache
+  get:           Print the value of a given configuration key
+  list:          Print a list of configuration keys and values
+  set:           Update configuration with a value for the given key
+
+INHERITED FLAGS
+  --help[=true|false]   Show help for command
+
+LEARN MORE
+  Use `gh &lt;command&gt; &lt;subcommand&gt; --help` for more information about a command.
+  Read the manual at https://cli.github.com/manual
+  Learn about exit codes using `gh help exit-codes`
+  Learn about accessibility experiences using `gh help accessibility`
+
+
+########## gh extension ##########
+GitHub CLI extensions are repositories that provide additional gh commands.
+
+The name of the extension repository must start with `gh-` and it must contain an
+executable of the same name. All arguments passed to the `gh &lt;extname&gt;` invocation
+will be forwarded to the `gh-&lt;extname&gt;` executable of the extension.
+
+An extension cannot override any of the core gh commands. If an extension name conflicts
+with a core gh command, you can use `gh extension exec &lt;extname&gt;`.
+
+When an extension is executed, gh will check for new versions once every 24 hours and display
+an upgrade notice. See `gh help environment` for information on disabling extension notices.
+
+Extensions are not verified, signed, or endorsed by GitHub. When you install or upgrade
+		an extension, you are trusting its publisher. It is your responsibility to review the
+		source and provenance of any extension before use.
+
+For the list of available extensions, see &lt;https://github.com/topics/gh-extension&gt;.
+
+
+USAGE
+  gh extension [flags]
+
+ALIASES
+  gh extensions, gh ext
+
+AVAILABLE COMMANDS
+  browse:        Enter a UI for browsing, adding, and removing extensions
+  create:        Create a new extension
+  exec:          Execute an installed extension
+  install:       Install a gh extension from a repository
+  list:          List installed extension commands
+  remove:        Remove an installed extension
+  search:        Search extensions to the GitHub CLI
+  upgrade:       Upgrade installed extensions
+
+INHERITED FLAGS
+  --help[=true|false]   Show help for command
+
+LEARN MORE
+  Use `gh &lt;command&gt; &lt;subcommand&gt; --help` for more information about a command.
+（内容由AI生成，仅供参考）
+</pre>
+    </article>
+    <div class="srcbar">原文来源：<a href="https://cli.github.com/manual/" target="_blank" rel="noopener">https://cli.github.com/manual/</a></div>
+    <footer class="foot">开源协作工具链文档汇总 · 由 Marvis 自动汇总生成</footer>
+  </main>
+</div>
+<div class="mask" id="mask"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

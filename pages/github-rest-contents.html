@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>REST · 仓库内容 Contents · 开源协作工具链文档汇总</title>
+<meta name="description" content="读写文件、sha 校验、base64 编解码">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="目录">☰</button>
+  <a class="brand" href="../index.html">开源协作工具链文档汇总</a>
+  <button class="search-btn" id="searchBtn" aria-label="搜索">搜索</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><h4>导航</h4><a href="../index.html">首页</a>
+<h4>GitHub 工具链</h4>
+<a href="../pages/github-gh-help.html">gh CLI 完整帮助</a>
+<a href="../pages/github-cli.html">GitHub CLI 概览</a>
+<a href="../pages/github-auth.html">管理个人访问令牌 - GitHub 文档</a>
+<h4>GitHub REST API</h4>
+<a href="../pages/github-rest-index.html">GitHub REST API 文档 - GitHub 文档</a>
+<a href="../pages/github-rest-auth.html">对 REST API 进行身份验证 - GitHub 文档</a>
+<a href="../pages/github-rest-repos.html">REST · 仓库 Repos</a>
+<a href="../pages/github-rest-contents.html" class="on">REST · 仓库内容 Contents</a>
+<a href="../pages/github-rest-releases.html">REST · Releases</a>
+<h4>Pages & Actions</h4>
+<a href="../pages/github-pages-index.html">GitHub Pages 概览</a>
+<a href="../pages/github-actions.html">GitHub Actions 工作流</a>
+<h4>AtomGit / GitCode 工具链</h4>
+<a href="../pages/atomgit-ag-help.html">ag CLI 完整帮助</a>
+<a href="../pages/atomgit-start.html">产品介绍 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-help-home.html">GitCode 帮助中心</a>
+<h4>AtomGit API 接口</h4>
+<a href="../pages/atomgit-apis.html">GitCode API 文档入口</a>
+<a href="../pages/atomgit-api-doc.html">OpenAPI 使用入门</a>
+<a href="../pages/atomgit-api-get-api-v-5-org-owner-kanban-list.html">获取组织看板列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-orgs-org-repos.html">获取组织项目列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-branches.html">获取项目所有分支 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-commits.html">获取仓库所有提交 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-hooks.html">列出仓库的WebHooks</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-milestones.html">获取仓库所有里程碑 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-pulls.html">获取项目Pull Request列表</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-tags.html">列出项目所有的tags | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-search-users.html">搜索用户 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-user-username-starred.html">列出用户 star 了的仓库</a>
+<a href="../pages/atomgit-api-get-api-v-8-enterprises-enterprise-members-username.html">获取企业的一个成员 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-index.html">gitcode-docs-5.0 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-oauth.html">OAuth 文档 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-chat-completions.html">文本生成 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-orgs-org-repos.html">创建仓库 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-issues.html">创建Issue | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-ai-review-skills.html">添加项目 AI Review Skill</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-discuss.html">创建仓库讨论 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-releases.html">创建仓库Release | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-8-repos-owner-repo-actions-runs-run-id-stop.html">停止运行中的流水线实例 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-collaborators-username.html">添加项目成员或更新项目成员权限</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-project-labels.html">替换所有仓库标签 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-release_.html">OpenAPI 更新记录</a></aside>
+  <main class="content">
+    <div class="crumb">GitHub REST API / REST · 仓库内容 Contents</div>
+    <article class="doc">
+<div><div></div></div><div><div><span>REST API 现已开始进行版本化。</span> <span>有关详细信息，请参阅“<a href="https://docs.github.com/rest/overview/api-versions" rel="noopener" target="_blank">关于 API 版本控制</a>”。</span></div></div><div><h1>存储库内容的 REST API 终结点</h1><div><p>使用 REST API 在存储库中创建、修改和删除 Base64 编码的内容。</p></div><div><div><h2><a href="#get-repository-content">Get repository content<span></span></a></h2><div><div><div><p>Gets the contents of a file or directory in a repository. Specify the file path or directory with the <code>path</code> parameter. If you omit the <code>path</code> parameter, you will receive the contents of the repository's root directory.</p>
+<p>This endpoint supports the following custom media types. For more information, see "<a href="https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types" rel="noopener" target="_blank">Media types</a>."</p>
+<ul>
+<li><strong><code>application/vnd.github.raw+json</code></strong>: Returns the raw file contents for files and symlinks.</li>
+<li><strong><code>application/vnd.github.html+json</code></strong>: Returns the file contents in HTML. Markup languages are rendered to HTML using GitHub's open-source <a href="https://github.com/github/markup" rel="noopener" target="_blank">Markup library</a>.</li>
+<li><strong><code>application/vnd.github.object+json</code></strong>: Returns the contents in a consistent object format regardless of the content type. For example, instead of an array of objects for a directory, the response will be an object with an <code>entries</code> attribute containing the array of objects.</li>
+</ul>
+<p>If the content is a directory: The response will be an array of objects, one object for each item in the directory.</p>
+<p>If the content is a symlink and the symlink's target is a normal file in the repository, then the API responds with the content of the file. Otherwise, the API responds with an object describing the symlink itself.</p>
+<p>If the content is a submodule, the <code>submodule_git_url</code> field identifies the location of the submodule repository, and the <code>sha</code> identifies a specific commit within the submodule repository. Git uses the given URL when cloning the submodule repository, and checks out the submodule at that specific commit. If the submodule repository is not hosted on github.com, the Git URLs (<code>git_url</code> and <code>_links["git"]</code>) and the github.com URLs (<code>html_url</code> and <code>_links["html"]</code>) will have null values.</p>
+<p><strong>Notes</strong>:</p>
+<ul>
+<li>To get a repository's contents recursively, you can <a href="https://docs.github.com/rest/git/trees#get-a-tree" rel="noopener" target="_blank">recursively get the tree</a>.</li>
+<li>This API has an upper limit of 1,000 files for a directory. If you need to retrieve
+more files, use the <a href="https://docs.github.com/rest/git/trees#get-a-tree" rel="noopener" target="_blank">Git Trees API</a>.</li>
+<li>Download URLs expire and are meant to be used just once. To ensure the download URL does not expire, please use the contents API to obtain a fresh download URL for each download.</li>
+<li>If the requested file's size is:
+<ul>
+<li>1 MB or smaller: All features of this endpoint are supported.</li>
+<li>Between 1-100 MB: Only the <code>raw</code> or <code>object</code> custom media types are supported. Both will work as normal, except that when using the <code>object</code> media type, the <code>content</code> field will be an empty
+string and the <code>encoding</code> field will be <code>"none"</code>. To get the contents of these larger files, use the <code>raw</code> media type.</li>
+<li>Greater than 100 MB: This endpoint is not supported.</li>
+</ul>
+</li>
+</ul></div><h3><a href="#get-repository-content--fine-grained-access-tokens">“Get repository content”的细粒度访问令牌</a></h3><p>此端点支持以下精细令牌类型<!-- -->:</p><ul><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用用户访问令牌</a></li><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用安装访问令牌</a></li><li><a href="https://docs.github.com/zh/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token" rel="noopener" target="_blank">精细化的个人访问令牌</a></li></ul><p>细粒度令牌必须具有以下权限集:</p><ul><li><span><span>"Contents" repository permissions (read)</span></span></li></ul><p>如果仅请求公共资源，则无需身份验证或上述权限即可使用此终结点。</p><h3><a href="#get-repository-content--parameters">“”Get repository content 的参数</a></h3><table class="tbl"><caption>标头</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>accept</code> <span>string</span> </div><div><div><p>Setting to <code>application/vnd.github+json</code> is recommended.</p></div><div></div></div></div></td></tr></tbody></table><table class="tbl"><caption>路径参数</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>owner</code> <span>string</span> <span>必须</span></div><div><div><p>The account owner of the repository. The name is not case sensitive.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>repo</code> <span>string</span> <span>必须</span></div><div><div><p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>path</code> <span>string</span> <span>必须</span></div><div><div><p>path parameter</p></div><div></div></div></div></td></tr></tbody></table><table class="tbl"><caption>查询参数</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>ref</code> <span>string</span> </div><div><div><p>The name of the commit/branch/tag. Default: the repository’s default branch.</p></div><div></div></div></div></td></tr></tbody></table><h3><a href="#get-repository-content--status-codes">“Get repository content”的 HTTP 响应状态代码</a></h3><table class="tbl"><thead><tr><th>状态代码</th><th>说明</th></tr></thead><tbody><tr><td><code>200</code></td><td><div><p>OK</p></div></td></tr><tr><td><code>302</code></td><td><div><p>Found</p></div></td></tr><tr><td><code>304</code></td><td><div><p>Not modified</p></div></td></tr><tr><td><code>403</code></td><td><div><p>Forbidden</p></div></td></tr><tr><td><code>404</code></td><td><div><p>Resource not found</p></div></td></tr></tbody></table></div><div><h3><a href="#get-repository-content--code-samples">“Get repository content”的代码示例</a></h3><h4>请求示例</h4><div><section><label>Select the example type</label><span><select><option>Content is a file using the object media type (application/vnd.github.object)</option><option>Content is a directory using the object media type (application/vnd.github.object)</option><option>Content is a file (application/json)</option><option>Content is a directory (application/json)</option><option>Content is a symlink (application/json)</option><option>Content is a submodule (application/json)</option></select></span></section></div><div><div><div><span>get</span><span><wbr/>/repos<wbr/>/{owner}<wbr/>/{repo}<wbr/>/contents<wbr/>/{path}</span></div></div><div><div><ul><li></li><li></li><li></li></ul></div><div><div>复制到剪贴板 curl request example</div></div></div><div><code>curl -L \
+  -H "Accept: application/vnd.github.object" \
+  -H "Authorization: Bearer &lt;YOUR-TOKEN&gt;" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  https://api.github.com/repos/OWNER/REPO/contents/PATH</code></div></div><h4><p>Response if content is a file</p></h4><div><ul><li></li><li></li></ul><div><div><code>Status: 200</code></div><div><code>{
+  "type": "file",
+  "encoding": "base64",
+  "size": 5362,
+  "name": "README.md",
+  "path": "README.md",
+  "content": "IyBZb2dhIEJvmsgaW4gcHJvZ3Jlc3MhIEZlZWwgdAoKOndhcm5pbmc6IFdvc\\nZnJlZSBmUgdG8gY0byBjaGVjayBvdXQgdGhlIGFwcCwgYnV0IGJlIHN1c29t\\nZSBiYWNrIG9uY2UgaXQgaXMgY29tcGxldGUuCgpBIHdlYiBhcHAgdGhhdCBs\\nZWFkcyB5b3UgdGhyb3VnaCBhIHlvZ2Egc2Vzc2lvbi4KCltXb3Jrb3V0IG5v\\ndyFdKGh0dHBzOi8vc2tlZHdhcmRzODguZ2l0aHViLmlvL3lvZ2EvKQoKPGlt\\nZyBzcmM9InNyYy9pbWFnZXMvbWFza2FibGVfaWNvbl81MTIucG5nIiBhbHQ9\\nImJvdCBsaWZ0aW5nIHdlaWdodHMiIHdpZHRoPSIxMDAiLz4KCkRvIHlvdSBo\\nYXZlIGZlZWRiYWNrIG9yIGlkZWFzIGZvciBpbXByb3ZlbWVudD8gW09wZW4g\\nYW4gaXNzdWVdKGh0dHBzOi8vZ2l0aHViLmNvbS9za2Vkd2FyZHM4OC95b2dh\\nL2lzc3Vlcy9uZXcpLgoKV2FudCBtb3JlIGdhbWVzPyBWaXNpdCBbQ25TIEdh\\nbWVzXShodHRwczovL3NrZWR3YXJkczg4LmdpdGh1Yi5pby9wb3J0Zm9saW8v\\nKS4KCiMjIERldmVsb3BtZW50CgpUbyBhZGQgYSBuZXcgcG9zZSwgYWRkIGFu\\nIGVudHJ5IHRvIHRoZSByZWxldmFudCBmaWxlIGluIGBzcmMvYXNhbmFzYC4K\\nClRvIGJ1aWxkLCBydW4gYG5wbSBydW4gYnVpbGRgLgoKVG8gcnVuIGxvY2Fs\\nbHkgd2l0aCBsaXZlIHJlbG9hZGluZyBhbmQgbm8gc2VydmljZSB3b3JrZXIs\\nIHJ1biBgbnBtIHJ1biBkZXZgLiAoSWYgYSBzZXJ2aWNlIHdvcmtlciB3YXMg\\ncHJldmlvdXNseSByZWdpc3RlcmVkLCB5b3UgY2FuIHVucmVnaXN0ZXIgaXQg\\naW4gY2hyb21lIGRldmVsb3BlciB0b29sczogYEFwcGxpY2F0aW9uYCA+IGBT\\nZXJ2aWNlIHdvcmtlcnNgID4gYFVucmVnaXN0ZXJgLikKClRvIHJ1biBsb2Nh\\nbGx5IGFuZCByZWdpc3RlciB0aGUgc2VydmljZSB3b3JrZXIsIHJ1biBgbnBt\\nIHN0YXJ0YC4KClRvIGRlcGxveSwgcHVzaCB0byBgbWFpbmAgb3IgbWFudWFs\\nbHkgdHJpZ2dlciB0aGUgYC5naXRodWIvd29ya2Zsb3dzL2RlcGxveS55bWxg\\nIHdvcmtmbG93Lgo=\\n",
+  "sha": "3d21ec53a331a6f037a91c368710b99387d012c1",
+  "url": "https://api.github.com/repos/octokit/octokit.rb/contents/README.md",
+  "git_url": "https://api.github.com/repos/octokit/octokit.rb/git/blobs/3d21ec53a331a6f037a91c368710b99387d012c1",
+  "html_url": "https://github.com/octokit/octokit.rb/blob/master/README.md",
+  "download_url": "https://raw.githubusercontent.com/octokit/octokit.rb/master/README.md",
+  "_links": {
+    "git": "https://api.github.com/repos/octokit/octokit.rb/git/blobs/3d21ec53a331a6f037a91c368710b99387d012c1",
+    "self": "https://api.github.com/repos/octokit/octokit.rb/contents/README.md",
+    "html": "https://github.com/octokit/octokit.rb/blob/master/README.md"
+  }
+}</code></div></div></div></div></div></div><div><h2><a href="#create-or-update-file-contents">Create or update file contents<span></span></a></h2><div><div><div><p>Creates a new file or replaces an existing file in a repository.</p>
+<div><p>Note</p>
+<p>
+If you use this endpoint and the "<a href="https://docs.github.com/rest/repos/contents/#delete-a-file" rel="noopener" target="_blank">Delete a file</a>" endpoint in parallel, the concurrent requests will conflict and you will receive errors. You must use these endpoints serially instead.</p>
+</div>
+<p>OAuth app tokens and personal access tokens (classic) need the <code>repo</code> scope to use this endpoint. The <code>workflow</code> scope is also required in order to modify files in the <code>.github/workflows</code> directory.</p></div><h3><a href="#create-or-update-file-contents--fine-grained-access-tokens">“Create or update file contents”的细粒度访问令牌</a></h3><p>此端点支持以下精细令牌类型<!-- -->:</p><ul><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用用户访问令牌</a></li><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用安装访问令牌</a></li><li><a href="https://docs.github.com/zh/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token" rel="noopener" target="_blank">精细化的个人访问令牌</a></li></ul><p>精细令牌必须至少具有以下权限集之一:</p><ul><li><span><span>"Contents" repository permissions (write)</span></span></li><li><span><span>"Contents" repository permissions (write)</span><span> and </span></span><span><span>"Workflows" repository permissions (write)</span></span></li></ul><h3><a href="#create-or-update-file-contents--parameters">“”Create or update file contents 的参数</a></h3><table class="tbl"><caption>标头</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>accept</code> <span>string</span> </div><div><div><p>Setting to <code>application/vnd.github+json</code> is recommended.</p></div><div></div></div></div></td></tr></tbody></table><table class="tbl"><caption>路径参数</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>owner</code> <span>string</span> <span>必须</span></div><div><div><p>The account owner of the repository. The name is not case sensitive.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>repo</code> <span>string</span> <span>必须</span></div><div><div><p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>path</code> <span>string</span> <span>必须</span></div><div><div><p>path parameter</p></div><div></div></div></div></td></tr></tbody></table><table class="tbl"><caption>主体参数</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>message</code> <span>string</span> <span>必须</span></div><div><div><p>The commit message.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>content</code> <span>string</span> <span>必须</span></div><div><div><p>The new file content, using Base64 encoding.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>sha</code> <span>string</span> </div><div><div><p><strong>Required if you are updating a file</strong>. The blob SHA of the file being replaced.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>branch</code> <span>string</span> </div><div><div><p>The branch name. Default: the repository’s default branch.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>committer</code> <span>object</span> </div><div><div><p>The person that committed the file. Default: the authenticated user.</p></div><div></div></div></div></td></tr><tr><td><details><summary><span>Properties of <code>committer</code></span></summary><table class="tbl"><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>name</code> <span>string</span> <span>必须</span></div><div><div><p>The name of the author or committer of the commit. You'll receive a <code>422</code> status code if <code>name</code> is omitted.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>email</code> <span>string</span> <span>必须</span></div><div><div><p>The email of the author or committer of the commit. You'll receive a <code>422</code> status code if <code>email</code> is omitted.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>date</code> <span>string</span> </div><div><div></div><div></div></div></div></td></tr></tbody></table></details></td></tr><tr><td><div><div><code>author</code> <span>object</span> </div><div><div><p>The author of the file. Default: The <code>committer</code> or the authenticated user if you omit <code>committer</code>.</p></div><div></div></div></div></td></tr><tr><td><details><summary><span>Properties of <code>author</code></span></summary><table class="tbl"><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>name</code> <span>string</span> <span>必须</span></div><div><div><p>The name of the author or committer of the commit. You'll receive a <code>422</code> status code if <code>name</code> is omitted.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>email</code> <span>string</span> <span>必须</span></div><div><div><p>The email of the author or committer of the commit. You'll receive a <code>422</code> status code if <code>email</code> is omitted.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>date</code> <span>string</span> </div><div><div></div><div></div></div></div></td></tr></tbody></table></details></td></tr></tbody></table><h3><a href="#create-or-update-file-contents--status-codes">“Create or update file contents”的 HTTP 响应状态代码</a></h3><table class="tbl"><thead><tr><th>状态代码</th><th>说明</th></tr></thead><tbody><tr><td><code>200</code></td><td><div><p>OK</p></div></td></tr><tr><td><code>201</code></td><td><div><p>Created</p></div></td></tr><tr><td><code>404</code></td><td><div><p>Resource not found</p></div></td></tr><tr><td><code>409</code></td><td><div><p>Conflict</p></div></td></tr><tr><td><code>422</code></td><td><div><p>Validation failed, or the endpoint has been spammed.</p></div></td></tr></tbody></table></div><div><h3><a href="#create-or-update-file-contents--code-samples">“Create or update file contents”的代码示例</a></h3><h4>请求示例</h4><div><section><label>Select the example type</label><span><select><option>Example for creating a file</option><option>Example for updating a file</option></select></span></section></div><div><div><div><span>put</span><span><wbr/>/repos<wbr/>/{owner}<wbr/>/{repo}<wbr/>/contents<wbr/>/{path}</span></div></div><div><div><ul><li></li><li></li><li></li></ul></div><div><div>复制到剪贴板 curl request example</div></div></div><div><code>curl -L \
+  -X PUT \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer &lt;YOUR-TOKEN&gt;" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  https://api.github.com/repos/OWNER/REPO/contents/PATH \
+  -d '{"message":"my commit message","committer":{"name":"Monalisa Octocat","email":"octocat@github.com"},"content":"bXkgbmV3IGZpbGUgY29udGVudHM="}'</code></div></div><h4><p>Response</p></h4><div><ul><li></li><li></li></ul><div><div><code>Status: 201</code></div><div><code>{
+  "content": {
+    "name": "hello.txt",
+    "path": "notes/hello.txt",
+    "sha": "95b966ae1c166bd92f8ae7d1c313e738c731dfc3",
+    "size": 9,
+    "url": "https://api.github.com/repos/octocat/Hello-World/contents/notes/hello.txt",
+    "html_url": "https://github.com/octocat/Hello-World/blob/master/notes/hello.txt",
+    "git_url": "https://api.github.com/repos/octocat/Hello-World/git/blobs/95b966ae1c166bd92f8ae7d1c313e738c731dfc3",
+    "download_url": "https://raw.githubusercontent.com/octocat/HelloWorld/master/notes/hello.txt",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/octocat/Hello-World/contents/notes/hello.txt",
+      "git": "https://api.github.com/repos/octocat/Hello-World/git/blobs/95b966ae1c166bd92f8ae7d1c313e738c731dfc3",
+      "html": "https://github.com/octocat/Hello-World/blob/master/notes/hello.txt"
+    }
+  },
+  "commit": {
+    "sha": "7638417db6d59f3c431d3e1f261cc637155684cd",
+    "node_id": "MDY6Q29tbWl0NzYzODQxN2RiNmQ1OWYzYzQzMWQzZTFmMjYxY2M2MzcxNTU2ODRjZA==",
+    "url": "https://api.github.com/repos/octocat/Hello-World/git/commits/7638417db6d59f3c431d3e1f261cc637155684cd",
+    "html_url": "https://github.com/octocat/Hello-World/git/commit/7638417db6d59f3c431d3e1f261cc637155684cd",
+    "author": {
+      "date": "2014-11-07T22:01:45Z",
+      "name": "Monalisa Octocat",
+      "email": "octocat@github.com"
+    },
+    "committer": {
+      "date": "2014-11-07T22:01:45Z",
+      "name": "Monalisa Octocat",
+      "email": "octocat@github.com"
+    },
+    "message": "my commit message",
+    "tree": {
+      "url": "https://api.github.com/repos/octocat/Hello-World/git/trees/691272480426f78a0138979dd3ce63b77f706feb",
+      "sha": "691272480426f78a0138979dd3ce63b77f706feb"
+    },
+    "parents": [
+      {
+        "url": "https://api.github.com/repos/octocat/Hello-World/git/commits/1acc419d4d6a9ce985db7be48c6349a0475975b5",
+        "html_url": "https://github.com/octocat/Hello-World/git/commit/1acc419d4d6a9ce985db7be48c6349a0475975b5",
+        "sha": "1acc419d4d6a9ce985db7be48c6349a0475975b5"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  }
+}</code></div></div></div></div></div></div><div><h2><a href="#delete-a-file">Delete a file<span></span></a></h2><div><div><div><p>Deletes a file in a repository.</p>
+<p>You can provide an additional <code>committer</code> parameter, which is an object containing information about the committer. Or, you can provide an <code>author</code> parameter, which is an object containing information about the author.</p>
+<p>The <code>author</code> section is optional and is filled in with the <code>committer</code> information if omitted. If the <code>committer</code> information is omitted, the authenticated user's information is used.</p>
+<p>You must provide values for both <code>name</code> and <code>email</code>, whether you choose to use <code>author</code> or <code>committer</code>. Otherwise, you'll receive a <code>422</code> status code.</p>
+<div><p>Note</p>
+<p>
+If you use this endpoint and the "<a href="https://docs.github.com/rest/repos/contents/#create-or-update-file-contents" rel="noopener" target="_blank">Create or update file contents</a>" endpoint in parallel, the concurrent requests will conflict and you will receive errors. You must use these endpoints serially instead.</p>
+</div></div><h3><a href="#delete-a-file--fine-grained-access-tokens">“Delete a file”的细粒度访问令牌</a></h3><p>此端点支持以下精细令牌类型<!-- -->:</p><ul><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用用户访问令牌</a></li><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用安装访问令牌</a></li><li><a href="https://docs.github.com/zh/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token" rel="noopener" target="_blank">精细化的个人访问令牌</a></li></ul><p>精细令牌必须至少具有以下权限集之一:</p><ul><li><span><span>"Contents" repository permissions (write)</span></span></li><li><span><span>"Contents" repository permissions (write)</span><span> and </span></span><span><span>"Workflows" repository permissions (write)</span></span></li></ul><h3><a href="#delete-a-file--parameters">“”Delete a file 的参数</a></h3><table class="tbl"><caption>标头</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>accept</code> <span>string</span> </div><div><div><p>Setting to <code>application/vnd.github+json</code> is recommended.</p></div><div></div></div></div></td></tr></tbody></table><table class="tbl"><caption>路径参数</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>owner</code> <span>string</span> <span>必须</span></div><div><div><p>The account owner of the repository. The name is not case sensitive.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>repo</code> <span>string</span> <span>必须</span></div><div><div><p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>path</code> <span>string</span> <span>必须</span></div><div><div><p>path parameter</p></div><div></div></div></div></td></tr></tbody></table><table class="tbl"><caption>主体参数</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>message</code> <span>string</span> <span>必须</span></div><div><div><p>The commit message.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>sha</code> <span>string</span> <span>必须</span></div><div><div><p>The blob SHA of the file being deleted.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>branch</code> <span>string</span> </div><div><div><p>The branch name. Default: the repository’s default branch</p></div><div></div></div></div></td></tr><tr><td><div><div><code>committer</code> <span>object</span> </div><div><div><p>object containing information about the committer.</p></div><div></div></div></div></td></tr><tr><td><details><summary><span>Properties of <code>committer</code></span></summary><table class="tbl"><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>name</code> <span>string</span> </div><div><div><p>The name of the author (or committer) of the commit</p></div><div></div></div></div></td></tr><tr><td><div><div><code>email</code> <span>string</span> </div><div><div><p>The email of the author (or committer) of the commit</p></div><div></div></div></div></td></tr></tbody></table></details></td></tr><tr><td><div><div><code>author</code> <span>object</span> </div><div><div><p>object containing information about the author.</p></div><div></div></div></div></td></tr><tr><td><details><summary><span>Properties of <code>author</code></span></summary><table class="tbl"><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>name</code> <span>string</span> </div><div><div><p>The name of the author (or committer) of the commit</p></div><div></div></div></div></td></tr><tr><td><div><div><code>email</code> <span>string</span> </div><div><div><p>The email of the author (or committer) of the commit</p></div><div></div></div></div></td></tr></tbody></table></details></td></tr></tbody></table><h3><a href="#delete-a-file--status-codes">“Delete a file”的 HTTP 响应状态代码</a></h3><table class="tbl"><thead><tr><th>状态代码</th><th>说明</th></tr></thead><tbody><tr><td><code>200</code></td><td><div><p>OK</p></div></td></tr><tr><td><code>404</code></td><td><div><p>Resource not found</p></div></td></tr><tr><td><code>409</code></td><td><div><p>Conflict</p></div></td></tr><tr><td><code>422</code></td><td><div><p>Validation failed, or the endpoint has been spammed.</p></div></td></tr><tr><td><code>503</code></td><td><div><p>Service unavailable</p></div></td></tr></tbody></table></div><div><h3><a href="#delete-a-file--code-samples">“Delete a file”的代码示例</a></h3><h4>请求示例</h4><div><div><div><span>delete</span><span><wbr/>/repos<wbr/>/{owner}<wbr/>/{repo}<wbr/>/contents<wbr/>/{path}</span></div></div><div><div><ul><li></li><li></li><li></li></ul></div><div><div>复制到剪贴板 curl request example</div></div></div><div><code>curl -L \
+  -X DELETE \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer &lt;YOUR-TOKEN&gt;" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  https://api.github.com/repos/OWNER/REPO/contents/PATH \
+  -d '{"message":"my commit message","committer":{"name":"Monalisa Octocat","email":"octocat@github.com"},"sha":"329688480d39049927147c162b9d2deaf885005f"}'</code></div></div><h4><p>Response</p></h4><div><ul><li></li><li></li></ul><div><div><code>Status: 200</code></div><div><code>{
+  "content": null,
+  "commit": {
+    "sha": "7638417db6d59f3c431d3e1f261cc637155684cd",
+    "node_id": "MDY6Q29tbWl0NzYzODQxN2RiNmQ1OWYzYzQzMWQzZTFmMjYxY2M2MzcxNTU2ODRjZA==",
+    "url": "https://api.github.com/repos/octocat/Hello-World/git/commits/7638417db6d59f3c431d3e1f261cc637155684cd",
+    "html_url": "https://github.com/octocat/Hello-World/git/commit/7638417db6d59f3c431d3e1f261cc637155684cd",
+    "author": {
+      "date": "2014-11-07T22:01:45Z",
+      "name": "Monalisa Octocat",
+      "email": "octocat@github.com"
+    },
+    "committer": {
+      "date": "2014-11-07T22:01:45Z",
+      "name": "Monalisa Octocat",
+      "email": "octocat@github.com"
+    },
+    "message": "my commit message",
+    "tree": {
+      "url": "https://api.github.com/repos/octocat/Hello-World/git/trees/691272480426f78a0138979dd3ce63b77f706feb",
+      "sha": "691272480426f78a0138979dd3ce63b77f706feb"
+    },
+    "parents": [
+      {
+        "url": "https://api.github.com/repos/octocat/Hello-World/git/commits/1acc419d4d6a9ce985db7be48c6349a0475975b5",
+        "html_url": "https://github.com/octocat/Hello-World/git/commit/1acc419d4d6a9ce985db7be48c6349a0475975b5",
+        "sha": "1acc419d4d6a9ce985db7be48c6349a0475975b5"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  }
+}</code></div></div></div></div></div></div><div><h2><a href="#get-a-repository-readme">Get a repository README<span></span></a></h2><div><div><div><p>Gets the preferred README for a repository.</p>
+<p>This endpoint supports the following custom media types. For more information, see "<a href="https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types" rel="noopener" target="_blank">Media types</a>."</p>
+<ul>
+<li><strong><code>application/vnd.github.raw+json</code></strong>: Returns the raw file contents. This is the default if you do not specify a media type.</li>
+<li><strong><code>application/vnd.github.html+json</code></strong>: Returns the README in HTML. Markup languages are rendered to HTML using GitHub's open-source <a href="https://github.com/github/markup" rel="noopener" target="_blank">Markup library</a>.</li>
+</ul></div><h3><a href="#get-a-repository-readme--fine-grained-access-tokens">“Get a repository README”的细粒度访问令牌</a></h3><p>此端点支持以下精细令牌类型<!-- -->:</p><ul><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用用户访问令牌</a></li><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用安装访问令牌</a></li><li><a href="https://docs.github.com/zh/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token" rel="noopener" target="_blank">精细化的个人访问令牌</a></li></ul><p>细粒度令牌必须具有以下权限集:</p><ul><li><span><span>"Contents" repository permissions (read)</span></span></li></ul><p>如果仅请求公共资源，则无需身份验证或上述权限即可使用此终结点。</p><h3><a href="#get-a-repository-readme--parameters">“”Get a repository README 的参数</a></h3><table class="tbl"><caption>标头</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>accept</code> <span>string</span> </div><div><div><p>Setting to <code>application/vnd.github+json</code> is recommended.</p></div><div></div></div></div></td></tr></tbody></table><table class="tbl"><caption>路径参数</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>owner</code> <span>string</span> <span>必须</span></div><div><div><p>The account owner of the repository. The name is not case sensitive.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>repo</code> <span>string</span> <span>必须</span></div><div><div><p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p></div><div></div></div></div></td></tr></tbody></table><table class="tbl"><caption>查询参数</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>ref</code> <span>string</span> </div><div><div><p>The name of the commit/branch/tag. Default: the repository’s default branch.</p></div><div></div></div></div></td></tr></tbody></table><h3><a href="#get-a-repository-readme--status-codes">“Get a repository README”的 HTTP 响应状态代码</a></h3><table class="tbl"><thead><tr><th>状态代码</th><th>说明</th></tr></thead><tbody><tr><td><code>200</code></td><td><div><p>OK</p></div></td></tr><tr><td><code>304</code></td><td><div><p>Not modified</p></div></td></tr><tr><td><code>404</code></td><td><div><p>Resource not found</p></div></td></tr><tr><td><code>422</code></td><td><div><p>Validation failed, or the endpoint has been spammed.</p></div></td></tr></tbody></table></div><div><h3><a href="#get-a-repository-readme--code-samples">“Get a repository README”的代码示例</a></h3><h4>请求示例</h4><div><div><div><span>get</span><span><wbr/>/repos<wbr/>/{owner}<wbr/>/{repo}<wbr/>/readme</span></div></div><div><div><ul><li></li><li></li><li></li></ul></div><div><div>复制到剪贴板 curl request example</div></div></div><div><code>curl -L \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer &lt;YOUR-TOKEN&gt;" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  https://api.github.com/repos/OWNER/REPO/readme</code></div></div><h4><p>Response</p></h4><div><ul><li></li><li></li></ul><div><div><code>Status: 200</code></div><div><code>{
+  "type": "file",
+  "encoding": "base64",
+  "size": 5362,
+  "name": "README.md",
+  "path": "README.md",
+  "content": "encoded content ...",
+  "sha": "3d21ec53a331a6f037a91c368710b99387d012c1",
+  "url": "https://api.github.com/repos/octokit/octokit.rb/contents/README.md",
+  "git_url": "https://api.github.com/repos/octokit/octokit.rb/git/blobs/3d21ec53a331a6f037a91c368710b99387d012c1",
+  "html_url": "https://github.com/octokit/octokit.rb/blob/master/README.md",
+  "download_url": "https://raw.githubusercontent.com/octokit/octokit.rb/master/README.md",
+  "_links": {
+    "git": "https://api.github.com/repos/octokit/octokit.rb/git/blobs/3d21ec53a331a6f037a91c368710b99387d012c1",
+    "self": "https://api.github.com/repos/octokit/octokit.rb/contents/README.md",
+    "html": "https://github.com/octokit/octokit.rb/blob/master/README.md"
+  }
+}</code></div></div></div></div></div></div><div><h2><a href="#get-a-repository-readme-for-a-directory">Get a repository README for a directory<span></span></a></h2><div><div><div><p>Gets the README from a repository directory.</p>
+<p>This endpoint supports the following custom media types. For more information, see "<a href="https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types" rel="noopener" target="_blank">Media types</a>."</p>
+<ul>
+<li><strong><code>application/vnd.github.raw+json</code></strong>: Returns the raw file contents. This is the default if you do not specify a media type.</li>
+<li><strong><code>application/vnd.github.html+json</code></strong>: Returns the README in HTML. Markup languages are rendered to HTML using GitHub's open-source <a href="https://github.com/github/markup" rel="noopener" target="_blank">Markup library</a>.</li>
+</ul></div><h3><a href="#get-a-repository-readme-for-a-directory--fine-grained-access-tokens">“Get a repository README for a directory”的细粒度访问令牌</a></h3><p>此端点支持以下精细令牌类型<!-- -->:</p><ul><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用用户访问令牌</a></li><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用安装访问令牌</a></li><li><a href="https://docs.github.com/zh/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token" rel="noopener" target="_blank">精细化的个人访问令牌</a></li></ul><p>细粒度令牌必须具有以下权限集:</p><ul><li><span><span>"Contents" repository permissions (read)</span></span></li></ul><p>如果仅请求公共资源，则无需身份验证或上述权限即可使用此终结点。</p><h3><a href="#get-a-repository-readme-for-a-directory--parameters">“”Get a repository README for a directory 的参数</a></h3><table class="tbl"><caption>标头</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>accept</code> <span>string</span> </div><div><div><p>Setting to <code>application/vnd.github+json</code> is recommended.</p></div><div></div></div></div></td></tr></tbody></table><table class="tbl"><caption>路径参数</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>owner</code> <span>string</span> <span>必须</span></div><div><div><p>The account owner of the repository. The name is not case sensitive.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>repo</code> <span>string</span> <span>必须</span></div><div><div><p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>dir</code> <span>string</span> <span>必须</span></div><div><div><p>The alternate path to look for a README file</p></div><div></div></div></div></td></tr></tbody></table><table class="tbl"><caption>查询参数</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>ref</code> <span>string</span> </div><div><div><p>The name of the commit/branch/tag. Default: the repository’s default branch.</p></div><div></div></div></div></td></tr></tbody></table><h3><a href="#get-a-repository-readme-for-a-directory--status-codes">“Get a repository README for a directory”的 HTTP 响应状态代码</a></h3><table class="tbl"><thead><tr><th>状态代码</th><th>说明</th></tr></thead><tbody><tr><td><code>200</code></td><td><div><p>OK</p></div></td></tr><tr><td><code>404</code></td><td><div><p>Resource not found</p></div></td></tr><tr><td><code>422</code></td><td><div><p>Validation failed, or the endpoint has been spammed.</p></div></td></tr></tbody></table></div><div><h3><a href="#get-a-repository-readme-for-a-directory--code-samples">“Get a repository README for a directory”的代码示例</a></h3><h4>请求示例</h4><div><div><div><span>get</span><span><wbr/>/repos<wbr/>/{owner}<wbr/>/{repo}<wbr/>/readme<wbr/>/{dir}</span></div></div><div><div><ul><li></li><li></li><li></li></ul></div><div><div>复制到剪贴板 curl request example</div></div></div><div><code>curl -L \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer &lt;YOUR-TOKEN&gt;" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  https://api.github.com/repos/OWNER/REPO/readme/DIR</code></div></div><h4><p>Response</p></h4><div><ul><li></li><li></li></ul><div><div><code>Status: 200</code></div><div><code>{
+  "type": "file",
+  "encoding": "base64",
+  "size": 5362,
+  "name": "README.md",
+  "path": "README.md",
+  "content": "encoded content ...",
+  "sha": "3d21ec53a331a6f037a91c368710b99387d012c1",
+  "url": "https://api.github.com/repos/octokit/octokit.rb/contents/README.md",
+  "git_url": "https://api.github.com/repos/octokit/octokit.rb/git/blobs/3d21ec53a331a6f037a91c368710b99387d012c1",
+  "html_url": "https://github.com/octokit/octokit.rb/blob/master/README.md",
+  "download_url": "https://raw.githubusercontent.com/octokit/octokit.rb/master/README.md",
+  "_links": {
+    "git": "https://api.github.com/repos/octokit/octokit.rb/git/blobs/3d21ec53a331a6f037a91c368710b99387d012c1",
+    "self": "https://api.github.com/repos/octokit/octokit.rb/contents/README.md",
+    "html": "https://github.com/octokit/octokit.rb/blob/master/README.md"
+  }
+}</code></div></div></div></div></div></div><div><h2><a href="#download-a-repository-archive-tar">Download a repository archive (tar)<span></span></a></h2><div><div><div><p>Gets a redirect URL to download a tar archive for a repository. If you omit <code>:ref</code>, the repository’s default branch (usually
+<code>main</code>) will be used. Please make sure your HTTP framework is configured to follow redirects or you will need to use
+the <code>Location</code> header to make a second <code>GET</code> request.</p>
+<div><p>Note</p>
+<p>
+For private repositories, these links are temporary and expire after five minutes.</p>
+</div></div><h3><a href="#download-a-repository-archive-tar--fine-grained-access-tokens">“Download a repository archive (tar)”的细粒度访问令牌</a></h3><p>此端点支持以下精细令牌类型<!-- -->:</p><ul><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用用户访问令牌</a></li><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用安装访问令牌</a></li><li><a href="https://docs.github.com/zh/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token" rel="noopener" target="_blank">精细化的个人访问令牌</a></li></ul><p>细粒度令牌必须具有以下权限集:</p><ul><li><span><span>"Contents" repository permissions (read)</span></span></li></ul><p>如果仅请求公共资源，则无需身份验证或上述权限即可使用此终结点。</p><h3><a href="#download-a-repository-archive-tar--parameters">“”Download a repository archive (tar) 的参数</a></h3><table class="tbl"><caption>标头</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>accept</code> <span>string</span> </div><div><div><p>Setting to <code>application/vnd.github+json</code> is recommended.</p></div><div></div></div></div></td></tr></tbody></table><table class="tbl"><caption>路径参数</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>owner</code> <span>string</span> <span>必须</span></div><div><div><p>The account owner of the repository. The name is not case sensitive.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>repo</code> <span>string</span> <span>必须</span></div><div><div><p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>ref</code> <span>string</span> <span>必须</span></div><div><div></div><div></div></div></div></td></tr></tbody></table><h3><a href="#download-a-repository-archive-tar--status-codes">“Download a repository archive (tar)”的 HTTP 响应状态代码</a></h3><table class="tbl"><thead><tr><th>状态代码</th><th>说明</th></tr></thead><tbody><tr><td><code>302</code></td><td><div><p>Found</p></div></td></tr></tbody></table></div><div><h3><a href="#download-a-repository-archive-tar--code-samples">“Download a repository archive (tar)”的代码示例</a></h3><h4>请求示例</h4><div><div><div><span>get</span><span><wbr/>/repos<wbr/>/{owner}<wbr/>/{repo}<wbr/>/tarball<wbr/>/{ref}</span></div></div><div><div><ul><li></li><li></li><li></li></ul></div><div><div>复制到剪贴板 curl request example</div></div></div><div><code>curl -L \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer &lt;YOUR-TOKEN&gt;" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  https://api.github.com/repos/OWNER/REPO/tarball/REF</code></div></div><h4><p>Response</p></h4><div><div><div><code>Status: 302</code></div></div></div></div></div></div><div><h2><a href="#download-a-repository-archive-zip">Download a repository archive (zip)<span></span></a></h2><div><div><div><p>Gets a redirect URL to download a zip archive for a repository. If you omit <code>:ref</code>, the repository’s default branch (usually
+<code>main</code>) will be used. Please make sure your HTTP framework is configured to follow redirects or you will need to use
+the <code>Location</code> header to make a second <code>GET</code> request.</p>
+<div><p>Note</p>
+<p>
+For private repositories, these links are temporary and expire after five minutes. If the repository is empty, you will receive a 404 when you follow the redirect.</p>
+</div></div><h3><a href="#download-a-repository-archive-zip--fine-grained-access-tokens">“Download a repository archive (zip)”的细粒度访问令牌</a></h3><p>此端点支持以下精细令牌类型<!-- -->:</p><ul><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用用户访问令牌</a></li><li><a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app" rel="noopener" target="_blank">GitHub应用安装访问令牌</a></li><li><a href="https://docs.github.com/zh/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token" rel="noopener" target="_blank">精细化的个人访问令牌</a></li></ul><p>细粒度令牌必须具有以下权限集:</p><ul><li><span><span>"Contents" repository permissions (read)</span></span></li></ul><p>如果仅请求公共资源，则无需身份验证或上述权限即可使用此终结点。</p><h3><a href="#download-a-repository-archive-zip--parameters">“”Download a repository archive (zip) 的参数</a></h3><table class="tbl"><caption>标头</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>accept</code> <span>string</span> </div><div><div><p>Setting to <code>application/vnd.github+json</code> is recommended.</p></div><div></div></div></div></td></tr></tbody></table><table class="tbl"><caption>路径参数</caption><thead><tr><th>名称, 类型, 说明</th></tr></thead><tbody><tr><td><div><div><code>owner</code> <span>string</span> <span>必须</span></div><div><div><p>The account owner of the repository. The name is not case sensitive.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>repo</code> <span>string</span> <span>必须</span></div><div><div><p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p></div><div></div></div></div></td></tr><tr><td><div><div><code>ref</code> <span>string</span> <span>必须</span></div><div><div></div><div></div></div></div></td></tr></tbody></table><h3><a href="#download-a-repository-archive-zip--status-codes">“Download a repository archive (zip)”的 HTTP 响应状态代码</a></h3><table class="tbl"><thead><tr><th>状态代码</th><th>说明</th></tr></thead><tbody><tr><td><code>302</code></td><td><div><p>Found</p></div></td></tr></tbody></table></div><div><h3><a href="#download-a-repository-archive-zip--code-samples">“Download a repository archive (zip)”的代码示例</a></h3><h4>请求示例</h4><div><div><div><span>get</span><span><wbr/>/repos<wbr/>/{owner}<wbr/>/{repo}<wbr/>/zipball<wbr/>/{ref}</span></div></div><div><div><ul><li></li><li></li><li></li></ul></div><div><div>复制到剪贴板 curl request example</div></div></div><div><code>curl -L \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer &lt;YOUR-TOKEN&gt;" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  https://api.github.com/repos/OWNER/REPO/zipball/REF</code></div></div><h4><p>Response</p></h4><div><div><div><code>Status: 302</code></div></div></div></div></div></div></div></div>
+    </article>
+    <div class="srcbar">原文来源：<a href="https://docs.github.com/zh/rest/repos/contents" target="_blank" rel="noopener">https://docs.github.com/zh/rest/repos/contents</a></div>
+    <footer class="foot">开源协作工具链文档汇总 · 由 Marvis 自动汇总生成</footer>
+  </main>
+</div>
+<div class="mask" id="mask"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

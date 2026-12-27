@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>列出仓库的WebHooks · 开源协作工具链文档汇总</title>
+<meta name="description" content="GitCode OpenAPI 接口文档">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="目录">☰</button>
+  <a class="brand" href="../index.html">开源协作工具链文档汇总</a>
+  <button class="search-btn" id="searchBtn" aria-label="搜索">搜索</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><h4>导航</h4><a href="../index.html">首页</a>
+<h4>GitHub 工具链</h4>
+<a href="../pages/github-gh-help.html">gh CLI 完整帮助</a>
+<a href="../pages/github-cli.html">GitHub CLI 概览</a>
+<a href="../pages/github-auth.html">管理个人访问令牌 - GitHub 文档</a>
+<h4>GitHub REST API</h4>
+<a href="../pages/github-rest-index.html">GitHub REST API 文档 - GitHub 文档</a>
+<a href="../pages/github-rest-auth.html">对 REST API 进行身份验证 - GitHub 文档</a>
+<a href="../pages/github-rest-repos.html">REST · 仓库 Repos</a>
+<a href="../pages/github-rest-contents.html">REST · 仓库内容 Contents</a>
+<a href="../pages/github-rest-releases.html">REST · Releases</a>
+<h4>Pages & Actions</h4>
+<a href="../pages/github-pages-index.html">GitHub Pages 概览</a>
+<a href="../pages/github-actions.html">GitHub Actions 工作流</a>
+<h4>AtomGit / GitCode 工具链</h4>
+<a href="../pages/atomgit-ag-help.html">ag CLI 完整帮助</a>
+<a href="../pages/atomgit-start.html">产品介绍 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-help-home.html">GitCode 帮助中心</a>
+<h4>AtomGit API 接口</h4>
+<a href="../pages/atomgit-apis.html">GitCode API 文档入口</a>
+<a href="../pages/atomgit-api-doc.html">OpenAPI 使用入门</a>
+<a href="../pages/atomgit-api-get-api-v-5-org-owner-kanban-list.html">获取组织看板列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-orgs-org-repos.html">获取组织项目列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-branches.html">获取项目所有分支 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-commits.html">获取仓库所有提交 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-hooks.html" class="on">列出仓库的WebHooks</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-milestones.html">获取仓库所有里程碑 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-pulls.html">获取项目Pull Request列表</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-tags.html">列出项目所有的tags | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-search-users.html">搜索用户 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-user-username-starred.html">列出用户 star 了的仓库</a>
+<a href="../pages/atomgit-api-get-api-v-8-enterprises-enterprise-members-username.html">获取企业的一个成员 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-index.html">gitcode-docs-5.0 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-oauth.html">OAuth 文档 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-chat-completions.html">文本生成 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-orgs-org-repos.html">创建仓库 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-issues.html">创建Issue | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-ai-review-skills.html">添加项目 AI Review Skill</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-discuss.html">创建仓库讨论 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-releases.html">创建仓库Release | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-8-repos-owner-repo-actions-runs-run-id-stop.html">停止运行中的流水线实例 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-collaborators-username.html">添加项目成员或更新项目成员权限</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-project-labels.html">替换所有仓库标签 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-release_.html">OpenAPI 更新记录</a></aside>
+  <main class="content">
+    <div class="crumb">AtomGit API 接口 / 列出仓库的WebHooks</div>
+    <article class="doc">
+<div><div><div><div><article><div><div><div><h1>列出仓库的WebHooks</h1>
+<pre><span>GET</span> <h2>/api/v5/repos/:owner/:repo/hooks</h2></pre><div></div>
+<h2>Request<a href="#request">​</a></h2>
+<details><summary><h3>Path Parameters</h3></summary><div><div><ul><div><span><strong>owner</strong><span> <!-- -->string</span><span></span><span>required</span></span><p>仓库所属空间地址（企业、组织或个人的地址path）</p></div><div><span><strong>repo</strong><span> <!-- -->string</span><span></span><span>required</span></span><p>仓库路径(path)</p></div></ul></div></div></details><details><summary><h3>Query Parameters</h3></summary><div><div><ul><div><span><strong>access_token</strong><span> <!-- -->string</span><span></span><span>required</span></span><p>用户授权码</p></div><div><span><strong>page</strong><span> <!-- -->integer</span></span><p>当前的页码</p></div><div><span><strong>per_page</strong><span> <!-- -->integer</span></span><p>每页的数量，最大为 100，默认 20</p></div></ul></div></div></details>
+<!-- -->
+<div><div><h2>Responses<a href="#responses">​</a></h2><div><ul><li>200</li></ul></div></div><div><div><div><div><p>成功响应</p></div></div><details><summary><strong>Response Headers</strong></summary><div><div><ul></ul></div></div></details><div><div><div><ul><li>application/json</li></ul></div></div><div><div><div><div><ul><li><span>Schema</span></li><li><span>Example (auto)</span></li><li><span>Example</span></li></ul></div><div><div><details><summary><strong>Schema</strong></summary><div><div><div></div><ul><div><li><div>Array [</div></li><div><div><span><strong>id</strong><span>integer</span></span></div></div><div><div><span><strong>url</strong><span>string</span></span></div></div><div><div><span><strong>password</strong><span>string</span></span></div></div><div><div><span><strong>result</strong><span>string</span></span></div></div><div><div><span><strong>project_id</strong><span>integer</span></span></div></div><div><div><span><strong>result_code</strong><span>integer</span></span></div></div><div><div><span><strong>push_events</strong><span>integer</span></span></div></div><div><div><span><strong>tag_push_events</strong><span>integer</span></span></div></div><div><div><span><strong>issues_events</strong><span>integer</span></span></div></div><div><div><span><strong>note_events</strong><span>integer</span></span></div></div><div><div><span><strong>merge_requests_events</strong><span>integer</span></span></div></div><div><div><span><strong>created_at</strong><span>string</span></span></div></div><div><div><span><strong>active</strong><span>boolean</span></span><p>是否激活</p></div></div><li><div>]</div></li></div></ul></div></div></details></div><div><div><div><div><pre><code><span><span>[</span><span></span><br/></span><span><span>  </span><span>{</span><span></span><br/></span><span><span>    </span><span>"id"</span><span>:</span><span> </span><span>0</span><span>,</span><span></span><br/></span><span><span>    </span><span>"url"</span><span>:</span><span> </span><span>"string"</span><span>,</span><span></span><br/></span><span><span>    </span><span>"password"</span><span>:</span><span> </span><span>"string"</span><span>,</span><span></span><br/></span><span><span>    </span><span>"result"</span><span>:</span><span> </span><span>"string"</span><span>,</span><span></span><br/></span><span><span>    </span><span>"project_id"</span><span>:</span><span> </span><span>0</span><span>,</span><span></span><br/></span><span><span>    </span><span>"result_code"</span><span>:</span><span> </span><span>0</span><span>,</span><span></span><br/></span><span><span>    </span><span>"push_events"</span><span>:</span><span> </span><span>0</span><span>,</span><span></span><br/></span><span><span>    </span><span>"tag_push_events"</span><span>:</span><span> </span><span>0</span><span>,</span><span></span><br/></span><span><span>    </span><span>"issues_events"</span><span>:</span><span> </span><span>0</span><span>,</span><span></span><br/></span><span><span>    </span><span>"note_events"</span><span>:</span><span> </span><span>0</span><span>,</span><span></span><br/></span><span><span>    </span><span>"merge_requests_events"</span><span>:</span><span> </span><span>0</span><span>,</span><span></span><br/></span><span><span>    </span><span>"created_at"</span><span>:</span><span> </span><span>"string"</span><span>,</span><span></span><br/></span><span><span>    </span><span>"active"</span><span>:</span><span> </span><span>true</span><span></span><br/></span><span><span>  </span><span>}</span><span></span><br/></span><span><span></span><span>]</span><br/></span></code></pre><div></div></div></div></div></div><div><div><div><div><pre><code><span><span>{</span><span></span><br/></span><span><span>  </span><span>"id"</span><span>:</span><span> </span><span>9523</span><span>,</span><span></span><br/></span><span><span>  </span><span>"url"</span><span>:</span><span> </span><span>"http://duxwsqdkyx.cu/pxssss"</span><span>,</span><span></span><br/></span><span><span>  </span><span>"password"</span><span>:</span><span> </span><span>"123445"</span><span>,</span><span></span><br/></span><span><span>  </span><span>"result"</span><span>:</span><span> </span><span>"not found"</span><span>,</span><span></span><br/></span><span><span>  </span><span>"project_id"</span><span>:</span><span> </span><span>282463</span><span>,</span><span></span><br/></span><span><span>  </span><span>"result_code"</span><span>:</span><span> </span><span>503</span><span>,</span><span></span><br/></span><span><span>  </span><span>"push_events"</span><span>:</span><span> </span><span>false</span><span>,</span><span></span><br/></span><span><span>  </span><span>"tag_push_events"</span><span>:</span><span> </span><span>false</span><span>,</span><span></span><br/></span><span><span>  </span><span>"issues_events"</span><span>:</span><span> </span><span>true</span><span>,</span><span></span><br/></span><span><span>  </span><span>"note_events"</span><span>:</span><span> </span><span>false</span><span>,</span><span></span><br/></span><span><span>  </span><span>"merge_requests_events"</span><span>:</span><span> </span><span>true</span><span>,</span><span></span><br/></span><span><span>  </span><span>"created_at"</span><span>:</span><span> </span><span>"2024-09-18T17:51:44+08:00"</span><span></span><br/></span><span><span></span><span>}</span><br/></span></code></pre><div></div></div></div></div></div></div></div></div></div></div></div></div></div></div><div><div></div></div></div></div><div><div></div></div></article><div><div></div></div></div></div></div></div>
+    </article>
+    <div class="srcbar">原文来源：<a href="https://docs.gitcode.com/docs/apis/get-api-v-5-repos-owner-repo-hooks" target="_blank" rel="noopener">https://docs.gitcode.com/docs/apis/get-api-v-5-repos-owner-repo-hooks</a></div>
+    <footer class="foot">开源协作工具链文档汇总 · 由 Marvis 自动汇总生成</footer>
+  </main>
+</div>
+<div class="mask" id="mask"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

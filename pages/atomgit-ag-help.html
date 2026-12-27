@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ag CLI 完整帮助 · 开源协作工具链文档汇总</title>
+<meta name="description" content="atomgit-cli / ag-cli v0.7.5 全部命令">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="目录">☰</button>
+  <a class="brand" href="../index.html">开源协作工具链文档汇总</a>
+  <button class="search-btn" id="searchBtn" aria-label="搜索">搜索</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><h4>导航</h4><a href="../index.html">首页</a>
+<h4>GitHub 工具链</h4>
+<a href="../pages/github-gh-help.html">gh CLI 完整帮助</a>
+<a href="../pages/github-cli.html">GitHub CLI 概览</a>
+<a href="../pages/github-auth.html">管理个人访问令牌 - GitHub 文档</a>
+<h4>GitHub REST API</h4>
+<a href="../pages/github-rest-index.html">GitHub REST API 文档 - GitHub 文档</a>
+<a href="../pages/github-rest-auth.html">对 REST API 进行身份验证 - GitHub 文档</a>
+<a href="../pages/github-rest-repos.html">REST · 仓库 Repos</a>
+<a href="../pages/github-rest-contents.html">REST · 仓库内容 Contents</a>
+<a href="../pages/github-rest-releases.html">REST · Releases</a>
+<h4>Pages & Actions</h4>
+<a href="../pages/github-pages-index.html">GitHub Pages 概览</a>
+<a href="../pages/github-actions.html">GitHub Actions 工作流</a>
+<h4>AtomGit / GitCode 工具链</h4>
+<a href="../pages/atomgit-ag-help.html" class="on">ag CLI 完整帮助</a>
+<a href="../pages/atomgit-start.html">产品介绍 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-help-home.html">GitCode 帮助中心</a>
+<h4>AtomGit API 接口</h4>
+<a href="../pages/atomgit-apis.html">GitCode API 文档入口</a>
+<a href="../pages/atomgit-api-doc.html">OpenAPI 使用入门</a>
+<a href="../pages/atomgit-api-get-api-v-5-org-owner-kanban-list.html">获取组织看板列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-orgs-org-repos.html">获取组织项目列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-branches.html">获取项目所有分支 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-commits.html">获取仓库所有提交 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-hooks.html">列出仓库的WebHooks</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-milestones.html">获取仓库所有里程碑 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-pulls.html">获取项目Pull Request列表</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-tags.html">列出项目所有的tags | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-search-users.html">搜索用户 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-user-username-starred.html">列出用户 star 了的仓库</a>
+<a href="../pages/atomgit-api-get-api-v-8-enterprises-enterprise-members-username.html">获取企业的一个成员 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-index.html">gitcode-docs-5.0 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-oauth.html">OAuth 文档 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-chat-completions.html">文本生成 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-orgs-org-repos.html">创建仓库 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-issues.html">创建Issue | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-ai-review-skills.html">添加项目 AI Review Skill</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-discuss.html">创建仓库讨论 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-releases.html">创建仓库Release | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-8-repos-owner-repo-actions-runs-run-id-stop.html">停止运行中的流水线实例 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-collaborators-username.html">添加项目成员或更新项目成员权限</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-project-labels.html">替换所有仓库标签 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-release_.html">OpenAPI 更新记录</a></aside>
+  <main class="content">
+    <div class="crumb">AtomGit / GitCode 工具链 / ag CLI 完整帮助</div>
+    <article class="doc">
+<pre class="raw"># AtomGit CLI (ag) 命令手册 - v0.7.5
+
+Work seamlessly with AtomGit from the command line.
+
+Usage:
+  ag-cli [command]
+
+Available Commands:
+  alias        Create command shortcuts
+  api          Make an authenticated AtomGit API request
+  auth         Authenticate with AtomGit
+  branch       Manage remote branches
+  browse       Open repositories, issues, pull requests, and more in the browser
+  commit       Manage commits
+  completion   Generate the autocompletion script for the specified shell
+  discussion   Manage repository discussions
+  doctor       CLI health check: config, auth, and connectivity
+  help         Help about any command
+  issue        Manage issues
+  kanban       View organization Kanban boards
+  label        Manage repository labels
+  license      License compliance checking
+  milestone    Manage repository milestones
+  notification Manage repository notifications
+  org          Manage organizations
+  pr           Manage pull requests
+  release      Manage repository releases
+  repo         Manage repositories
+  run          Inspect and manage AtomGit Actions workflow runs and artifacts
+  runner       Inspect AtomGit Actions host runners
+  schema       Describe public commands as versioned JSON
+  search       search atomgit
+  ssh-key      Manage SSH keys
+  tag          Manage tags
+  update       Update AtomGit CLI to the latest stable release
+  user         View AtomGit users, repositories, namespaces, and activity
+  version      Show version information
+  workflow     Manage AtomGit Actions workflows
+
+Flags:
+      --base-url string   Override the API server origin for this command only (default &quot;https://api.atomgit.com&quot;)
+  -h, --help              Show help for command
+      --raw-output        Disable terminal output sanitization for machine processing
+      --token string      Use an access token for this command only
+      --version           Show version information
+
+Use &quot;ag-cli [command] --help&quot; for more information about a command.
+
+======== 子命令帮助 ========
+
+########## ag auth ##########
+Manage authentication state for AtomGit.
+
+Usage:
+  ag-cli auth [command]
+
+Available Commands:
+  list           List saved AtomGit accounts
+  login          Log in with AtomGit OAuth (opens browser, saves token.json)
+  logout         Remove the active or a selected stored account
+  refresh        Refresh the access token using the stored refresh_token
+  setup-git      Configure Git to use ag-cli as a credential helper
+  status         View local authentication status or verify identity online
+  switch         Switch the active account and synchronize Git identity
+  token          Print the authentication token
+
+Global Flags:
+      --base-url string   Override the API server origin for this command only (default &quot;https://api.atomgit.com&quot;)
+  -h, --help              Show help for command
+      --raw-output        Disable terminal output sanitization for machine processing
+      --token string      Use an access token for this command only
+
+Use &quot;ag-cli auth [command] --help&quot; for more information about a command.
+
+########## ag repo ##########
+Create, clone, edit, archive or unarchive organization repositories, fork, sync, transfer, view, browse contents, and manage repository collaborators and webhooks. Use `ag-cli repo fork list` to inspect existing forks; `ag-cli repo fork` creates a fork.
+
+For repository-scoped commands, OWNER/REPO may be omitted and inferred from the current Git repository.
+
+Usage:
+  ag-cli repo [command]
+
+Available Commands:
+  archive      Archive an organization repository
+  cla          Manage repository CLA configuration
+  clone        Clone a repository
+  collaborator Manage repository collaborators
+  content      Browse and modify repository contents
+  create       Create a new repository
+  delete       Delete a repository
+  edit         Edit repository settings
+  fork         Fork a repository
+  insights     Inspect repository activity and statistics
+  list         List repositories
+  mirror       Inspect repository remote mirrors
+  module       Manage repository module switches
+  permissions  View your repository role and permission points
+  policy       View and edit repository policy settings
+  push-rule    Manage repository push rules
+  roles        List customized roles of a repository
+  settings     View and edit general repository settings
+  sync         Synchronize a fork with its upstream repository
+  transfer     Transfer a repository to an organization
+  unarchive    Unarchive an organization repository
+  view         View a repository
+  webhook      Manage repository webhooks
+
+Global Flags:
+      --base-url string   Override the API server origin for this command only (default &quot;https://api.atomgit.com&quot;)
+  -h, --help              Show help for command
+      --raw-output        Disable terminal output sanitization for machine processing
+      --token string      Use an access token for this command only
+
+Use &quot;ag-cli repo [command] --help&quot; for more information about a command.
+
+########## ag release ##########
+List, view, create, and edit repository releases on AtomGit, and upload, download, or delete release attachments.
+
+The repository&#x27;s automated release pipeline validates tags and artifacts, then
+uses these primitives through &quot;make publish VERSION=vX.Y.Z NOTES_FILE=notes.md&quot;.
+
+When OWNER/REPO is omitted, the repository is inferred from the current Git repository. An explicit OWNER/REPO argument always takes precedence. Remote selection prefers remote.pushDefault, the current branch upstream, origin, then a unique AtomGit/GitCode remote.
+
+Usage:
+  ag-cli release [command]
+
+Examples:
+  ag-cli release list owner/repo
+  ag-cli release view owner/repo v1.0.0
+  ag-cli release create owner/repo v1.0.0 --name &quot;Version 1.0.0&quot; --body &quot;Release notes&quot;
+  ag-cli release upload owner/repo v1.0.0 ./dist/app.tar.gz
+
+Available Commands:
+  create       Create a release
+  delete-asset Delete an attachment from a release
+  download     Download an attachment from a release
+  edit         Edit a release
+  list         List repository releases
+  upload       Upload an attachment to a release
+  view         View a release by tag
+
+Global Flags:
+      --base-url string   Override the API server origin for this command only (default &quot;https://api.atomgit.com&quot;)
+  -h, --help              Show help for command
+      --raw-output        Disable terminal output sanitization for machine processing
+      --token string      Use an access token for this command only
+
+Use &quot;ag-cli release [command] --help&quot; for more information about a command.
+
+########## ag pr ##########
+Create, view, and checkout pull requests.
+
+When OWNER/REPO is omitted, the repository is inferred from the current Git repository. An explicit OWNER/REPO argument always takes precedence. Remote selection prefers remote.pushDefault, the current branch upstream, origin, then a unique AtomGit/GitCode remote.
+
+Usage:
+  ag-cli pr [command]
+
+Available Commands:
+  activity      List the operation log of a pull request
+  checkout      Check out a pull request locally
+  checks        Show CI checks for a pull request&#x27;s current head commit
+  close         Close a pull request
+  comment       Manage pull request comments
+  commits       List commits in a pull request
+  create        Create a pull request
+  diff          Show diff of a pull request
+  edit          Edit a pull request
+  files         List files changed in a pull request
+  history       List the modification history of a pull request
+  issues        View linked issues of a pull request
+  link-issues   Link issues to a pull request
+  list          List pull requests
+  merge         Merge a pull request
+  reactions     List reactions on a pull request
+  ready         Mark a draft pull request as ready for review
+  reopen        Reopen a pull request
+  review        Approve a pull request review
+  unlink-issues Unlink issues from a pull request
+  view          View a pull request
+
+Global Flags:
+      --base-url string   Override the API server origin for this command only (default &quot;https://api.atomgit.com&quot;)
+  -h, --help              Show help for command
+      --raw-output        Disable terminal output sanitization for machine processing
+      --token string      Use an access token for this command only
+
+Use &quot;ag-cli pr [command] --help&quot; for more information about a command.
+
+########## ag issue ##########
+Create, view, and manage issues.
+
+When OWNER/REPO is omitted, the repository is inferred from the current Git repository. An explicit OWNER/REPO argument always takes precedence. Remote selection prefers remote.pushDefault, the current branch upstream, origin, then a unique AtomGit/GitCode remote.
+
+Usage:
+  ag-cli issue [command]
+
+Available Commands:
+  activity    List operation logs for an issue
+  branches    List or update related branches for an issue
+  close       Close an issue
+  comment     Manage issue comments
+  create      Create an issue
+  edit        Edit an issue
+  history     List modification history for an issue
+  label       Add or remove labels on an issue
+  list        List issues
+  prs         List pull requests linked to an issue
+  reactions   List reactions on an issue
+  reopen      Reopen an issue
+  view        View an issue
+
+Global Flags:
+      --base-url string   Override the API server origin for this command only (default &quot;https://api.atomgit.com&quot;)
+  -h, --help              Show help for command
+      --raw-output        Disable terminal output sanitization for machine processing
+      --token string      Use an access token for this command only
+
+Use &quot;ag-cli issue [command] --help&quot; for more information about a command.
+
+########## ag branch ##########
+List, view, create, delete, and protect AtomGit remote branches.
+
+When OWNER/REPO is omitted, the repository is inferred from the current Git repository. An explicit OWNER/REPO argument always takes precedence. Remote selection prefers remote.pushDefault, the current branch upstream, origin, then a unique AtomGit/GitCode remote.
+
+Usage:
+  ag-cli branch [command]
+
+Examples:
+  ag-cli branch list owner/repo
+  ag-cli branch view owner/repo main
+  ag-cli branch create owner/repo feature/foo --ref main
+  ag-cli branch delete owner/repo feature/foo
+  ag-cli branch protection list owner/repo
+
+Available Commands:
+  create      Create a remote branch
+  delete      Delete a remote branch
+  list        List remote branches
+  protection  Manage protected branch rules
+  view        View a remote branch
+
+Global Flags:
+      --base-url string   Override the API server origin for this command only (default &quot;https://api.atomgit.com&quot;)
+  -h, --help              Show help for command
+      --raw-output        Disable terminal output sanitization for machine processing
+      --token string      Use an access token for this command only
+
+Use &quot;ag-cli branch [command] --help&quot; for more information about a command.
+
+########## ag api ##########
+Make an authenticated request to a relative AtomGit API v5 endpoint.
+
+GET is the default. Supported methods are GET, POST, PATCH, PUT, and DELETE.
+Explicit non-GET requests may change remote resources; ag-cli does not infer or
+confirm the endpoint&#x27;s effects. Redirects only retain credentials on the exact
+AtomGit API origin. Paginated output is one compact JSON page per line.
+Response bytes use terminal-safe output unless --raw-output is specified.
+
+Use --dry-run for a local, redacted JSON preview without reading credentials or
+sending requests. Values and unrecognized names/path segments are omitted.
+Explicit --input files or stdin may be read, but are never modified. A preview
+does not verify remote permissions, resource existence, or server-side validation.
+
+Usage:
+  ag-cli api &lt;endpoint&gt; [flags]
+
+Examples:
+  ag-cli api /user
+  ag-cli api /repos/owner/repo/issues --field state=open
+  ag-cli api /repos/owner/repo/issues --method POST --field title=&#x27;New issue&#x27;
+  ag-cli api /repos/owner/repo/issues/42 --method PATCH --input update.json
+  ag-cli api /repos/owner/repo/issues --paginate
+  ag-cli api /repos/owner/repo/issues --method POST --field title=example --dry-run
+
+Flags:
+  -H, --accept string       Set the Accept request header (default &quot;application/json&quot;)
+      --dry-run             Preview the redacted request as JSON without credentials or network access
+  -f, --field stringArray   Add a string field as key=value
+      --input string        Read the raw request body from a file or - for stdin
+  -X, --method string       HTTP method: GET, POST, PATCH, PUT, or DELETE (default &quot;GET&quot;)
+      --paginate            Request all pages and emit compact JSON pages as NDJSON
+
+Global Flags:
+      --base-url string   Override the API server origin for this command only (default &quot;https://api.atomgit.com&quot;)
+  -h, --help              Show help for command
+      --raw-output        Disable terminal output sanitization for machine processing
+      --token string      Use an access token for this command only
+
+########## ag search ##########
+Search AtomGit repositories, users, issues, pull requests, and organizations.
+
+Usage:
+  ag-cli search [flags]
+  ag-cli search [command]
+
+Available Commands:
+  by-type      search by resource type
+  issues       search issues
+  orgs         search organizations
+  prs          search pull requests
+  repositories search repositories
+  users        search users
+
+Global Flags:
+      --base-url string   Override the API server origin for this command only (default &quot;https://api.atomgit.com&quot;)
+  -h, --help              Show help for command
+      --raw-output        Disable terminal output sanitization for machine processing
+      --token string      Use an access token for this command only
+
+Use &quot;ag-cli search [command] --help&quot; for more information about a command.
+
+########## ag commit ##########
+List, view, compare, and inspect repository commits.
+
+When OWNER/REPO is omitted, the repository is inferred from the current Git repository. An explicit OWNER/REPO argument always takes precedence. Remote selection prefers remote.pushDefault, the current branch upstream, origin, then a unique AtomGit/GitCode remote.
+
+Usage:
+  ag-cli commit [command]
+
+Available Commands:
+  comment     Manage commit comments
+  compare     Compare two commits, branches, or tags
+  diff        Show a commit&#x27;s diff
+  list        List commits
+  patch       Show a commit&#x27;s patch
+  view        View a commit
+
+Global Flags:
+      --base-url string   Override the API server origin for this command only (default &quot;https://api.atomgit.com&quot;)
+  -h, --help              Show help for command
+      --raw-output        Disable terminal output sanitization for machine processing
+      --token string      Use an access token for this command only
+
+Use &quot;ag-cli commit [command] --help&quot; for more information about a command.
+
+########## ag config ##########
+unknown command &quot;config&quot; for &quot;ag-cli&quot;
+（内容由AI生成，仅供参考）
+</pre>
+    </article>
+    <div class="srcbar">原文来源：<a href="https://atomgit.com/" target="_blank" rel="noopener">https://atomgit.com/</a></div>
+    <footer class="foot">开源协作工具链文档汇总 · 由 Marvis 自动汇总生成</footer>
+  </main>
+</div>
+<div class="mask" id="mask"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>开源协作工具链文档汇总</title>
+<meta name="description" content="GitHub CLI / REST API / Pages / Actions & AtomGit(GitCode) CLI / OpenAPI">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">开源协作工具链文档汇总</a>
+  <button class="search-btn" id="searchBtn">搜索</button>
+</header>
+<div class="hero">
+  <h1>开源协作工具链文档汇总</h1>
+  <p>GitHub CLI / REST API / Pages / Actions & AtomGit(GitCode) CLI / OpenAPI</p>
+</div>
+<div class="stats">
+  <div class="stat"><b>38</b><span>文档篇数</span></div>
+  <div class="stat"><b>2</b><span>平台</span></div>
+  <div class="stat"><b>4</b><span>已装工具</span></div>
+  <div class="stat"><b>2026-12-27</b><span>更新日期</span></div>
+</div>
+<div class="chips" id="chips"><button class="chip on" data-c="all">全部 38</button>
+<button class="chip" data-c="gh-cli">GitHub 工具链 3</button>
+<button class="chip" data-c="gh-rest">GitHub REST API 5</button>
+<button class="chip" data-c="gh-pages">Pages & Actions 2</button>
+<button class="chip" data-c="ag-cli">AtomGit / GitCode 工具链 3</button>
+<button class="chip" data-c="ag-api">AtomGit API 接口 25</button></div>
+<div class="cardlist" id="list"></div>
+<footer class="foot" style="padding:0 16px 40px">开源协作工具链文档汇总 · 由 Marvis 自动汇总生成 · 内容版权归 GitHub / GitCode 官方所有</footer>
+<script>window.__ROOT__='';</script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var DATA=[{"t": "gh CLI 完整帮助", "d": "GitHub CLI 2.108.0 全部子命令与参数速查", "k": "gh-cli", "u": "pages/github-gh-help.html"}, {"t": "GitHub CLI 概览", "d": "命令结构、仓库与认证工作流", "k": "gh-cli", "u": "pages/github-cli.html"}, {"t": "管理个人访问令牌 - GitHub 文档", "d": "gh auth login / token / 权限范围", "k": "gh-cli", "u": "pages/github-auth.html"}, {"t": "GitHub REST API 文档 - GitHub 文档", "d": "版本、端点约定、分页与限流", "k": "gh-rest", "u": "pages/github-rest-index.html"}, {"t": "对 REST API 进行身份验证 - GitHub 文档", "d": "PAT / Token 用法与请求头", "k": "gh-rest", "u": "pages/github-rest-auth.html"}, {"t": "REST · 仓库 Repos", "d": "仓库 CRUD、分支、协作者", "k": "gh-rest", "u": "pages/github-rest-repos.html"}, {"t": "REST · 仓库内容 Contents", "d": "读写文件、sha 校验、base64 编解码", "k": "gh-rest", "u": "pages/github-rest-contents.html"}, {"t": "REST · Releases", "d": "发布、附件上传、资产下载", "k": "gh-rest", "u": "pages/github-rest-releases.html"}, {"t": "GitHub Pages 概览", "d": "站点类型、发布源、自定义域名", "k": "gh-pages", "u": "pages/github-pages-index.html"}, {"t": "GitHub Actions 工作流", "d": "workflow 语法、触发器、权限", "k": "gh-pages", "u": "pages/github-actions.html"}, {"t": "ag CLI 完整帮助", "d": "atomgit-cli / ag-cli v0.7.5 全部命令", "k": "ag-cli", "u": "pages/atomgit-ag-help.html"}, {"t": "产品介绍 | AtomGit 帮助文档", "d": "账号、仓库、Token 申请", "k": "ag-cli", "u": "pages/atomgit-start.html"}, {"t": "GitCode 帮助中心", "d": "常见问题与账号帮助", "k": "ag-cli", "u": "pages/atomgit-help-home.html"}, {"t": "GitCode API 文档入口", "d": "接口总览与调用约定", "k": "ag-api", "u": "pages/atomgit-apis.html"}, {"t": "OpenAPI 使用入门", "d": "认证方式、限流、请求示例", "k": "ag-api", "u": "pages/atomgit-api-doc.html"}, {"t": "获取组织看板列表 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-get-api-v-5-org-owner-kanban-list.html"}, {"t": "获取组织项目列表 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-get-api-v-5-orgs-org-repos.html"}, {"t": "获取项目所有分支 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-get-api-v-5-repos-owner-repo-branches.html"}, {"t": "获取仓库所有提交 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-get-api-v-5-repos-owner-repo-commits.html"}, {"t": "列出仓库的WebHooks", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-get-api-v-5-repos-owner-repo-hooks.html"}, {"t": "获取仓库所有里程碑 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-get-api-v-5-repos-owner-repo-milestones.html"}, {"t": "获取项目Pull Request列表", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-get-api-v-5-repos-owner-repo-pulls.html"}, {"t": "列出项目所有的tags | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-get-api-v-5-repos-owner-repo-tags.html"}, {"t": "搜索用户 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-get-api-v-5-search-users.html"}, {"t": "列出用户 star 了的仓库", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-get-api-v-5-user-username-starred.html"}, {"t": "获取企业的一个成员 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-get-api-v-8-enterprises-enterprise-members-username.html"}, {"t": "gitcode-docs-5.0 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-index.html"}, {"t": "OAuth 文档 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-oauth.html"}, {"t": "文本生成 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-post-api-v-5-chat-completions.html"}, {"t": "创建仓库 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-post-api-v-5-orgs-org-repos.html"}, {"t": "创建Issue | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-post-api-v-5-repos-owner-issues.html"}, {"t": "添加项目 AI Review Skill", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-post-api-v-5-repos-owner-repo-ai-review-skills.html"}, {"t": "创建仓库讨论 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-post-api-v-5-repos-owner-repo-discuss.html"}, {"t": "创建仓库Release | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-post-api-v-5-repos-owner-repo-releases.html"}, {"t": "停止运行中的流水线实例 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-post-api-v-8-repos-owner-repo-actions-runs-run-id-stop.html"}, {"t": "添加项目成员或更新项目成员权限", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-put-api-v-5-repos-owner-repo-collaborators-username.html"}, {"t": "替换所有仓库标签 | AtomGit 帮助文档", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-put-api-v-5-repos-owner-repo-project-labels.html"}, {"t": "OpenAPI 更新记录", "d": "GitCode OpenAPI 接口文档", "k": "ag-api", "u": "pages/atomgit-api-release_.html"}];
+  var cat='all';
+  var list=document.getElementById('list'), chips=document.getElementById('chips');
+  var CAT={"all": "全部文档", "gh-cli": "GitHub 工具链", "gh-rest": "GitHub REST API", "gh-pages": "Pages & Actions", "ag-cli": "AtomGit / GitCode 工具链", "ag-api": "AtomGit API 接口"};
+  function draw(){
+    list.innerHTML=DATA.filter(function(d){return cat==='all'||d.k===cat;}).map(function(d){
+      return '<a class="card" href="'+d.u+'"><div class="t">'+d.t+'</div><div class="d">'+d.d+'</div><div class="k">'+CAT[d.k]+'</div></a>';
+    }).join('');
+  }
+  chips.addEventListener('click',function(e){
+    var b=e.target.closest('.chip'); if(!b)return;
+    cat=b.getAttribute('data-c'); 
+    [].forEach.call(chips.children,function(c){c.classList.toggle('on',c===b);});
+    draw();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

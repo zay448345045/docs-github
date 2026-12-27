@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>对 REST API 进行身份验证 - GitHub 文档 · 开源协作工具链文档汇总</title>
+<meta name="description" content="PAT / Token 用法与请求头">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="目录">☰</button>
+  <a class="brand" href="../index.html">开源协作工具链文档汇总</a>
+  <button class="search-btn" id="searchBtn" aria-label="搜索">搜索</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><h4>导航</h4><a href="../index.html">首页</a>
+<h4>GitHub 工具链</h4>
+<a href="../pages/github-gh-help.html">gh CLI 完整帮助</a>
+<a href="../pages/github-cli.html">GitHub CLI 概览</a>
+<a href="../pages/github-auth.html">管理个人访问令牌 - GitHub 文档</a>
+<h4>GitHub REST API</h4>
+<a href="../pages/github-rest-index.html">GitHub REST API 文档 - GitHub 文档</a>
+<a href="../pages/github-rest-auth.html" class="on">对 REST API 进行身份验证 - GitHub 文档</a>
+<a href="../pages/github-rest-repos.html">REST · 仓库 Repos</a>
+<a href="../pages/github-rest-contents.html">REST · 仓库内容 Contents</a>
+<a href="../pages/github-rest-releases.html">REST · Releases</a>
+<h4>Pages & Actions</h4>
+<a href="../pages/github-pages-index.html">GitHub Pages 概览</a>
+<a href="../pages/github-actions.html">GitHub Actions 工作流</a>
+<h4>AtomGit / GitCode 工具链</h4>
+<a href="../pages/atomgit-ag-help.html">ag CLI 完整帮助</a>
+<a href="../pages/atomgit-start.html">产品介绍 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-help-home.html">GitCode 帮助中心</a>
+<h4>AtomGit API 接口</h4>
+<a href="../pages/atomgit-apis.html">GitCode API 文档入口</a>
+<a href="../pages/atomgit-api-doc.html">OpenAPI 使用入门</a>
+<a href="../pages/atomgit-api-get-api-v-5-org-owner-kanban-list.html">获取组织看板列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-orgs-org-repos.html">获取组织项目列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-branches.html">获取项目所有分支 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-commits.html">获取仓库所有提交 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-hooks.html">列出仓库的WebHooks</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-milestones.html">获取仓库所有里程碑 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-pulls.html">获取项目Pull Request列表</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-tags.html">列出项目所有的tags | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-search-users.html">搜索用户 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-user-username-starred.html">列出用户 star 了的仓库</a>
+<a href="../pages/atomgit-api-get-api-v-8-enterprises-enterprise-members-username.html">获取企业的一个成员 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-index.html">gitcode-docs-5.0 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-oauth.html">OAuth 文档 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-chat-completions.html">文本生成 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-orgs-org-repos.html">创建仓库 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-issues.html">创建Issue | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-ai-review-skills.html">添加项目 AI Review Skill</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-discuss.html">创建仓库讨论 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-releases.html">创建仓库Release | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-8-repos-owner-repo-actions-runs-run-id-stop.html">停止运行中的流水线实例 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-collaborators-username.html">添加项目成员或更新项目成员权限</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-project-labels.html">替换所有仓库标签 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-release_.html">OpenAPI 更新记录</a></aside>
+  <main class="content">
+    <div class="crumb">GitHub REST API / 对 REST API 进行身份验证 - GitHub 文档</div>
+    <article class="doc">
+<div><div></div></div><div><div><div><div><h1>对 REST API 进行身份验证</h1></div></div><div><div><p>你可以对 REST API 进行身份验证，以访问更多终结点并获得更高的速率限制。</p></div><div><div><div><a href="https://docs.github.com/api/article/body?pathname=/zh/rest/authentication/authenticating-to-the-rest-api" rel="noopener" target="_blank"><span></span><span><span>以 Markdown 格式查看<span> （在新选项卡中打开）</span></span><span>在另一个选项卡中打开页面</span></span><span></span></a><a href="https://github.com/copilot?prompt=I%20need%20help%20with%20this%20GitHub%20Docs%20page%3A%20https%3A%2F%2Fdocs.github.com%2Fzh%2Frest%2Fauthentication%2Fauthenticating-to-the-rest-api.md" rel="noopener" target="_blank"><span></span><span><span>询问 Copilot<span> （在新选项卡中打开）</span></span><span>直接在Copilot 对话助手中打开</span></span><span></span></a></div></div></div></div><div><div><h2>在本文中</h2></div></div><div><div><div><h2><a href="#about-authentication">关于身份验证<span></span></a></h2>
+<p>许多 REST API 终结点需要身份验证或是在进行身份验证后返回其他信息。 此外，进行身份验证后，每小时可以发出更多请求。</p>
+<p>要对请求进行身份验证，需要提供具有所需作用域或权限的身份验证令牌。 有几种不同的方式可以获取令牌：可以创建一个 personal access token、使用 GitHub App 生成令牌，或者在 GitHub Actions 工作流中使用内置的 <code>GITHUB_TOKEN</code>。</p>
+<p>创建令牌后，可以通过在请求的 <code>Authorization</code> 标头中发送令牌来对请求进行身份验证。 例如，在以下请求中，请将 <code>YOUR-TOKEN</code> 替换为对你的令牌的引用：</p>
+<pre><code>curl --request GET \
+--url "https://api.github.com/octocat" \
+--header "Authorization: Bearer YOUR-TOKEN" \
+--header "X-GitHub-Api-Version: 2026-03-10"
+</code></pre>
+<div><p>注意</p>
+<p>
+在大多数情况下，可以使用 <code>Authorization: Bearer</code> 或 <code>Authorization: token</code> 传递令牌。 但是，如果要传递 JSON Web 令牌 (JWT)，则必须使用 <code>Authorization: Bearer</code>。</p>
+</div>
+<h3><a href="#failed-login-limit">失败登录限制<span></span></a></h3>
+<p>如果尝试在没有令牌或令牌权限不足的情况下使用 REST API 终结点，你将收到 <code>404 Not Found</code> 或 <code>403 Forbidden</code> 响应。 使用无效凭据进行身份验证最初将返回 <code>401 Unauthorized</code> 响应。</p>
+<p>在短时间内检测到多个使用无效凭据的请求后，API 将暂时拒绝该用户的所有身份验证尝试（包括使用有效凭据的尝试），并返回 <code>403 Forbidden</code> 响应： 有关详细信息，请参阅“<a href="https://docs.github.com/zh/rest/using-the-rest-api/rate-limits-for-the-rest-api" rel="noopener" target="_blank">REST API 的速率限制</a>”。</p>
+<h2><a href="#authenticating-with-a-personal-access-token">使用personal access token进行身份验证<span></span></a></h2>
+<p>如果要使用 GitHub REST API 进行个人使用，可以创建一个 personal access token。 如果可能，GitHub建议您使用fine-grained personal access token而不是personal access token (classic)。 有关创建personal access token的详细信息，请参阅<a href="https://docs.github.com/zh/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" rel="noopener" target="_blank">管理个人访问令牌</a>。</p>
+<p>如果您使用 fine-grained personal access token，您的 fine-grained personal access token 需要特定权限才能访问每个 REST API 端点。 每个终结点的 REST API 参考文档都说明终结点是否支持 fine-grained personal access token，并说明令牌需要符合哪些权限才能使用该终结点。 某些终结点可能需要多个权限，而某些终结点可能需要多个权限之一。 有关 fine-grained personal access token 可以在每个权限下访问哪些 REST API 终结点的概述，请参阅 <a href="https://docs.github.com/zh/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens" rel="noopener" target="_blank">细粒度个人访问令牌所需的权限</a>。</p>
+<p>如果您使用的是 personal access token (classic)，则需要特定的作用域才能访问每个 REST API 端点。 有关选择什么作用域的通用指南，请参阅 <a href="https://docs.github.com/zh/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes" rel="noopener" target="_blank">OAuth 应用的范围</a>。</p>
+<p>Personal access tokens 在向 REST API 发送请求时，会作为你的身份（受你所选作用域或权限的限制）。 因此，确保您的 personal access tokens 安全非常重要。 有关保护 personal access tokens 安全的详细信息，请参阅 <a href="https://docs.github.com/zh/rest/authentication/keeping-your-api-credentials-secure?apiVersion=2022-11-28" rel="noopener" target="_blank">确保 API 凭据安全</a>。</p>
+<h3><a href="#personal-access-tokens-and-saml-sso">Personal access tokens 和 SAML SSO<span></span></a></h3>
+<p>如果您使用 personal access token (classic) 访问要求通过 SAML 单点登录（SSO）进行身份验证的组织，则需要在创建令牌后对其进行授权。               Fine-grained personal access token 在令牌创建期间获得授权，之后再授予组织访问权限。 有关详细信息，请参阅“<a href="https://docs.github.com/zh/authentication/authenticating-with-single-sign-on/authorizing-a-personal-access-token-for-use-with-single-sign-on" rel="noopener" target="_blank">授权个人访问令牌以与单点登录一起使用</a>”。</p>
+<p>如果您在尝试使用 personal access token (classic) 访问强制实施 SAML SSO 的某个组织之前，未授权您的 personal access token (classic) 使用 SAML SSO，则您可能会收到 <code>403 Forbidden</code> 或  错误。 如果收到 <code>403 Forbidden</code> 错误，<code>X-GitHub-SSO</code> 标头将包含一个 URL，您可以访问该 URL 以授权您的令牌。 URL 将在一小时后过期。</p>
+<p>如果您在尝试使用您的 personal access token (classic) 访问多个组织之前，未先为其完成 SAML SSO 授权，则 API 将不会返回来自那些要求 SAML SSO 的组织的结果，而 <code>X-GitHub-SSO</code> 标头会指明要求对您的 personal access token (classic) 进行 SAML SSO 授权的组织 ID。 例如：<code>X-GitHub-SSO: partial-results; organizations=21955855,20582480</code>。</p>
+<h2><a href="#authenticating-with-a-token-generated-by-an-app">使用应用生成的令牌进行身份验证<span></span></a></h2>
+<p>如果要为组织或代表其他用户使用 API， GitHub 建议使用一个 GitHub App。 有关详细信息，请参阅“<a href="https://docs.github.com/zh/apps/creating-github-apps/authenticating-with-a-github-app/about-authentication-with-a-github-app" rel="noopener" target="_blank">关于使用 GitHub 应用进行身份验证</a>”。</p>
+<p>每个终结点的 REST API 参考文档都说明终结点是否正常工作 GitHub Apps ，并说明应用使用终结点所需的权限。 某些终结点可能需要多个权限，而某些终结点可能需要多个权限之一。 有关 GitHub App 可以在每个权限下访问哪些 REST API 终结点的概述，请参阅 <a href="https://docs.github.com/zh/rest/authentication/permissions-required-for-github-apps" rel="noopener" target="_blank">GitHub应用所需的权限</a>。</p>
+<p>还可以创建一个 OAuth 令牌，以便通过 OAuth app 访问 REST API。 但是，GitHub建议您使用GitHub App代替。
+GitHub Apps 允许对应用的访问和权限进行更多控制。</p>
+<p>应用创建的访问令牌会自动获得 SAML SSO 的授权。</p>
+<h3><a href="#using-basic-authentication">使用基本身份验证<span></span></a></h3>
+<p>某些用于 GitHub Apps 和 OAuth apps 的 REST API 端点需要使用基本身份验证才能访问。 你将使用应用的客户端 ID 作为用户名，使用应用的客户端密码作为密码。</p>
+<p>例如：</p>
+<pre><code>curl --request POST \
+--url "https://api.github.com/applications/YOUR_CLIENT_ID/token" \
+--user "YOUR_CLIENT_ID:YOUR_CLIENT_SECRET" \
+--header "Accept: application/vnd.github+json" \
+--header "X-GitHub-Api-Version: 2026-03-10" \
+--data '{
+  "access_token": "ACCESS_TOKEN_TO_CHECK"
+}'
+</code></pre>
+<p>客户端 ID 和客户端密码与应用相关联，而不是与应用所有者或授权应用的用户相关联。 它们用于代表应用执行操作，例如创建访问令牌。</p>
+<p>如果你是 GitHub App 或 OAuth app 的所有者，或者你是 GitHub App 的应用管理员，则可以在你的应用的设置页面中找到客户端 ID 并生成客户端密钥。 导航到应用的设置页：</p>
+<ol>
+<li>在任何页面 GitHub的右上角，单击个人资料图片。</li>
+<li>导航到你的帐户设置。
+<ul>
+<li>对于由个人帐户拥有的应用，请单击“设置”****。</li>
+<li>对于组织拥有的应用：
+<ol>
+<li>单击“你的组织”。****</li>
+<li>在组织右侧，单击“设置”。</li>
+</ol>
+</li>
+</ul>
+</li>
+<li>在左边栏中，单击 “Developer settings”****。</li>
+<li>在左侧栏中，单击 <strong>GitHub Apps</strong> 或 <strong>OAuth apps</strong>。</li>
+<li>对于 GitHub Apps，在要访问的 GitHub App 右侧，单击“ <strong>编辑</strong>”。 对于 OAuth apps，请点击您想要访问的应用。</li>
+<li>在“客户端 ID”旁边****，你将看到应用的客户端 ID。</li>
+<li>在“客户端密码”旁边****，单击“生成新客户端密码”，为应用生成客户端密码****。</li>
+</ol>
+<h2><a href="#authenticating-in-a-github-actions-workflow">在 GitHub Actions 工作流中进行身份验证<span></span></a></h2>
+<p>如果要在工作流中使用 GitHub Actions API， GitHub 建议使用内置 <code>GITHUB_TOKEN</code> 身份验证，而不是创建令牌。 可以使用 <code>GITHUB_TOKEN</code> 密钥向 <code>permissions</code> 授予权限。 有关详细信息，请参阅“<a href="https://docs.github.com/zh/actions/tutorials/authenticate-with-github_token#modifying-the-permissions-for-the-github_token" rel="noopener" target="_blank">在工作流中使用 GITHUB_TOKEN 进行身份验证</a>”。</p>
+<p>如果无法执行此操作，可以将令牌存储为机密，并在工作流中使用 GitHub Actions 机密的名称。 有关机密的详细信息，请参阅 <a href="https://docs.github.com/zh/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets" rel="noopener" target="_blank">在 GitHub Actions 中使用机密</a>。</p>
+<h3><a href="#authenticating-in-a-github-actions-workflow-using-github-cli">在 GitHub Actions 工作流中使用 GitHub CLI 进行身份验证<span></span></a></h3>
+<p>若要在使用 GitHub Actions 的 GitHub CLI
+工作流中向该 API 发出经过身份验证的请求，可以将 <code>GITHUB_TOKEN</code> 的值存储为环境变量，并使用 <code>run</code> 关键字执行 GitHub CLI<code>api</code> 子命令。 有关 <code>run</code> 关键字的详细信息，请参阅 <a href="https://docs.github.com/zh/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsrun" rel="noopener" target="_blank">GitHub Actions 的工作流语法</a>。</p>
+<p>在以下示例工作流中，将 <code>PATH</code> 替换为终结点的路径。 有关路径的详细信息，请参阅 <a href="https://docs.github.com/zh/rest/using-the-rest-api/getting-started-with-the-rest-api?tool=cli#path" rel="noopener" target="_blank">REST API 入门</a>。</p>
+<pre><code><span>jobs:</span>
+  <span>use_api:</span>
+    <span>runs-on:</span> <span>ubuntu-latest</span>
+    <span>permissions:</span> {}
+    <span>steps:</span>
+      <span>-</span> <span>env:</span>
+          <span>GH_TOKEN:</span> <span>${{</span> <span>secrets.GITHUB_TOKEN</span> <span>}}</span>
+        <span>run:</span> <span>|
+          gh api /PATH
+</span></code></pre>
+<h3><a href="#authenticating-in-a-github-actions-workflow-using-curl">在 GitHub Actions 工作流中使用 <code>curl</code> 进行身份验证<span></span></a></h3>
+<p>若要在使用 GitHub Actions 的 <code>curl</code> 工作流中向 API 发出经过身份验证的请求，可以将 <code>GITHUB_TOKEN</code> 的值存储为环境变量，并使用 <code>run</code> 关键字向 API 执行 <code>curl</code> 请求。 有关 <code>run</code> 关键字的详细信息，请参阅 <a href="https://docs.github.com/zh/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsrun" rel="noopener" target="_blank">GitHub Actions 的工作流语法</a>。</p>
+<p>在以下示例工作流中，将 <code>PATH</code> 替换为终结点的路径。 有关路径的详细信息，请参阅 <a href="https://docs.github.com/zh/rest/using-the-rest-api/getting-started-with-the-rest-api?tool=cli#path" rel="noopener" target="_blank">REST API 入门</a>。</p>
+<div><header><span>YAML</span><pre>jobs:
+  use_api:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl --request GET \
+          --url "https://api.github.com/PATH" \
+          --header "Authorization: Bearer $GH_TOKEN"
+</pre></header><pre><code><span>jobs:</span>
+  <span>use_api:</span>
+    <span>runs-on:</span> <span>ubuntu-latest</span>
+    <span>permissions:</span> {}
+    <span>steps:</span>
+      <span>-</span> <span>env:</span>
+          <span>GH_TOKEN:</span> <span>${{</span> <span>secrets.GITHUB_TOKEN</span> <span>}}</span>
+        <span>run:</span> <span>|
+          curl --request GET \
+          --url "https://api.github.com/PATH" \
+          --header "Authorization: Bearer $GH_TOKEN"
+</span></code></pre></div>
+<h3><a href="#authenticating-in-a-github-actions-workflow-using-javascript">在 GitHub Actions 工作流中使用 JavaScript 进行身份验证<span></span></a></h3>
+<p>有关如何使用 JavaScript 在工作流中 GitHub Actions 进行身份验证的示例，请参阅 <a href="https://docs.github.com/zh/rest/guides/scripting-with-the-rest-api-and-javascript#authenticating-in-github-actions" rel="noopener" target="_blank">使用 REST API 和 JavaScript 编写脚本</a>。</p>
+<h2><a href="#authenticating-with-username-and-password">使用用户名和密码进行身份验证<span></span></a></h2>
+<p>不支持使用用户名和密码进行身份验证。 如果尝试使用用户名和密码进行身份验证，你将收到 4xx 错误。</p>
+<h2><a href="#further-reading">延伸阅读<span></span></a></h2>
+<ul>
+<li><a href="https://docs.github.com/zh/rest/authentication/keeping-your-api-credentials-secure" rel="noopener" target="_blank">确保 API 凭据安全</a></li>
+<li><a href="https://docs.github.com/zh/rest/using-the-rest-api/getting-started-with-the-rest-api#authentication" rel="noopener" target="_blank">REST API 入门</a></li>
+</ul></div></div></div></div></div>
+    </article>
+    <div class="srcbar">原文来源：<a href="https://docs.github.com/zh/rest/authentication/authenticating-to-the-rest-api" target="_blank" rel="noopener">https://docs.github.com/zh/rest/authentication/authenticating-to-the-rest-api</a></div>
+    <footer class="foot">开源协作工具链文档汇总 · 由 Marvis 自动汇总生成</footer>
+  </main>
+</div>
+<div class="mask" id="mask"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

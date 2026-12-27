@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GitHub CLI 概览 · 开源协作工具链文档汇总</title>
+<meta name="description" content="命令结构、仓库与认证工作流">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="目录">☰</button>
+  <a class="brand" href="../index.html">开源协作工具链文档汇总</a>
+  <button class="search-btn" id="searchBtn" aria-label="搜索">搜索</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><h4>导航</h4><a href="../index.html">首页</a>
+<h4>GitHub 工具链</h4>
+<a href="../pages/github-gh-help.html">gh CLI 完整帮助</a>
+<a href="../pages/github-cli.html" class="on">GitHub CLI 概览</a>
+<a href="../pages/github-auth.html">管理个人访问令牌 - GitHub 文档</a>
+<h4>GitHub REST API</h4>
+<a href="../pages/github-rest-index.html">GitHub REST API 文档 - GitHub 文档</a>
+<a href="../pages/github-rest-auth.html">对 REST API 进行身份验证 - GitHub 文档</a>
+<a href="../pages/github-rest-repos.html">REST · 仓库 Repos</a>
+<a href="../pages/github-rest-contents.html">REST · 仓库内容 Contents</a>
+<a href="../pages/github-rest-releases.html">REST · Releases</a>
+<h4>Pages & Actions</h4>
+<a href="../pages/github-pages-index.html">GitHub Pages 概览</a>
+<a href="../pages/github-actions.html">GitHub Actions 工作流</a>
+<h4>AtomGit / GitCode 工具链</h4>
+<a href="../pages/atomgit-ag-help.html">ag CLI 完整帮助</a>
+<a href="../pages/atomgit-start.html">产品介绍 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-help-home.html">GitCode 帮助中心</a>
+<h4>AtomGit API 接口</h4>
+<a href="../pages/atomgit-apis.html">GitCode API 文档入口</a>
+<a href="../pages/atomgit-api-doc.html">OpenAPI 使用入门</a>
+<a href="../pages/atomgit-api-get-api-v-5-org-owner-kanban-list.html">获取组织看板列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-orgs-org-repos.html">获取组织项目列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-branches.html">获取项目所有分支 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-commits.html">获取仓库所有提交 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-hooks.html">列出仓库的WebHooks</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-milestones.html">获取仓库所有里程碑 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-pulls.html">获取项目Pull Request列表</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-tags.html">列出项目所有的tags | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-search-users.html">搜索用户 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-user-username-starred.html">列出用户 star 了的仓库</a>
+<a href="../pages/atomgit-api-get-api-v-8-enterprises-enterprise-members-username.html">获取企业的一个成员 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-index.html">gitcode-docs-5.0 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-oauth.html">OAuth 文档 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-chat-completions.html">文本生成 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-orgs-org-repos.html">创建仓库 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-issues.html">创建Issue | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-ai-review-skills.html">添加项目 AI Review Skill</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-discuss.html">创建仓库讨论 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-releases.html">创建仓库Release | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-8-repos-owner-repo-actions-runs-run-id-stop.html">停止运行中的流水线实例 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-collaborators-username.html">添加项目成员或更新项目成员权限</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-project-labels.html">替换所有仓库标签 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-release_.html">OpenAPI 更新记录</a></aside>
+  <main class="content">
+    <div class="crumb">GitHub 工具链 / GitHub CLI 概览</div>
+    <article class="doc">
+<div><div></div></div><div><div><div><div><h1>GitHub CLI 快速入门</h1></div></div><div><div><p>开始使用GitHub CLI在命令行中操作GitHub。</p></div><div><div><div><a href="https://docs.github.com/api/article/body?pathname=/zh/github-cli/github-cli/quickstart" rel="noopener" target="_blank"><span></span><span><span>以 Markdown 格式查看<span> （在新选项卡中打开）</span></span><span>在另一个选项卡中打开页面</span></span><span></span></a><a href="https://github.com/copilot?prompt=I%20need%20help%20with%20this%20GitHub%20Docs%20page%3A%20https%3A%2F%2Fdocs.github.com%2Fzh%2Fgithub-cli%2Fgithub-cli%2Fquickstart.md" rel="noopener" target="_blank"><span></span><span><span>询问 Copilot<span> （在新选项卡中打开）</span></span><span>直接在Copilot 对话助手中打开</span></span><span></span></a></div></div></div></div><div><div><h2>在本文中</h2></div></div><div><div><div><h2><a href="#about-github-cli">关于 GitHub CLI<span></span></a></h2>
+<p>GitHub CLI 是用于从计算机的命令行使用 GitHub 的开源工具。 从命令行操作时，您可以使用 GitHub CLI 来节省时间并避免切换上下文。</p>
+<h2><a href="#prerequisites">Prerequisites<span></span></a></h2>
+<ol>
+<li>
+<p>在 macOS、Windows 或 Linux 上安装 GitHub CLI。 有关安装说明的详细信息，请参阅 GitHub CLI 存储库中的<a href="https://github.com/cli/cli?ref_product=cli&amp;ref_type=engagement&amp;ref_style=text#installation" rel="noopener" target="_blank">安装</a>。</p>
+</li>
+<li>
+<p>若要向 GitHub 进行身份验证，请从终端运行以下命令。</p>
+<pre><code>gh auth login
+</code></pre>
+</li>
+<li>
+<p>选择要进行身份验证的位置：</p>
+<ul>
+<li>如果通过 GitHub.com 访问 GitHub，请选择“GitHub.com”****。</li>
+<li>如果通过其他域访问 GitHub，请选择“其他”，然后输入主机名（例如 ****）<code>octocorp.ghe.com</code>。</li>
+</ul>
+</li>
+<li>
+<p>按照屏幕上的其余提示操作。</p>
+<p>选择 HTTPS 作为 Git 操作的首选协议时，GitHub CLI 将自动存储 Git 凭据，并对询问是否要使用 GitHub 凭据向 Git 进行身份验证的提示回答“是”。 此操作非常有用，因为这允许直接使用 <code>git push</code>、<code>git pull</code> 等 Git 命令，无需设置单独的凭据管理器或使用 SSH。</p>
+</li>
+</ol>
+<p>有关进行身份验证（包括环境变量、GitHub Actions 和过期令牌）的更多方法，请参阅 <a href="https://docs.github.com/zh/github-cli/github-cli/authenticating-with-github-cli" rel="noopener" target="_blank">使用 GitHub CLI 进行身份验证</a>。</p>
+<h2><a href="#some-useful-commands">一些有用的命令<span></span></a></h2>
+<div><p>注意</p>
+<p>
+首次使用某些命令（例如 <code>gh codespace SUBCOMMAND</code>）时，系统会提示你向身份验证令牌添加额外的范围。 按照屏幕说明进行操作。</p>
+</div>
+<h3><a href="#viewing-your-status">查看状态<span></span></a></h3>
+<p>输入 <code>gh status</code> 以查看你订阅的所有仓库中在 GitHub 上的当前工作的详细信息。</p>
+<h3><a href="#viewing-a-repository">查看存储库<span></span></a></h3>
+<p>输入 <code>gh repo view OWNER/REPO</code>，可查看存储库说明和存储库 <code>README.md</code>。 输入 <code>gh repo view OWNER/REPO --web</code>，可在默认浏览器中查看存储库。</p>
+<p>如果你在一个本地 Git 仓库的目录中运行 <code>repo</code> 子命令，并且该仓库在 GitHub 上有远程仓库，则可以省略 <code>OWNER/REPO</code>。</p>
+<h3><a href="#cloning-a-repository">克隆仓库<span></span></a></h3>
+<p>输入 <code>gh repo clone OWNER/REPO</code>。 示例：<code>gh repo clone octo-org/octo-repo</code> 将 <code>octo-org/octo-repo</code> 存储库克隆到在本地计算机上运行此命令的目录。</p>
+<h3><a href="#creating-a-repository">创建仓库<span></span></a></h3>
+<p>输入 <code>gh repo create</code>，然后按照屏幕说明进行操作。 可以创建 GitHub 一个新的空存储库，然后（可选）在本地克隆它。 或者，可以将现有本地存储库推送到 GitHub其中，并可以选择将其设置为本地存储库的远程存储库。 有关将本地目录设置为 Git 存储库的信息，请参阅 <a href="https://docs.github.com/zh/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github#initializing-a-git-repository" rel="noopener" target="_blank">将本地托管代码添加到 GitHub</a>。</p>
+<h3><a href="#working-with-issues">处理问题<span></span></a></h3>
+<p>输入 <code>gh issue list --repo OWNER/REPO</code> 列出当前为指定存储库打开的最近创建的问题。 如果你在一个本地 Git 仓库的目录中运行 <code>issue</code> 子命令，并且该仓库在 GitHub 上有远程仓库，则可以省略 <code>--repo OWNER/REPO</code>。 示例：输入 <code>gh issue list --assignee "@me"</code> 列出在此存储库中分配到的问题，或输入 <code>gh issue list --author monalisa</code> 列出用户“monalisa”创建的问题。</p>
+<p>还可以创建新问题，请参阅 <a href="https://docs.github.com/zh/issues/tracking-your-work-with-issues/using-issues/creating-an-issue#creating-an-issue-with-github-cli" rel="noopener" target="_blank">创建议题</a> 或搜索问题，请参阅 <a href="https://docs.github.com/zh/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests?tool=cli#searching-for-issues-and-pull-requests" rel="noopener" target="_blank">筛选和搜索议题以及拉取请求</a>。</p>
+<h3><a href="#working-with-pull-requests">处理拉取请求<span></span></a></h3>
+<p>输入 <code>gh pr list --repo OWNER/REPO</code> 列出当前为指定存储库打开的最近创建的拉取请求。 如果你在一个本地 Git 仓库的目录中运行 <code>pr</code> 子命令，并且该仓库在 GitHub 上有远程仓库，则可以省略 <code>--repo OWNER/REPO</code>。 示例：输入 <code>gh pr list --author "@me"</code> 列出在此存储库中创建的打开拉取请求。</p>
+<p>输入 <code>gh pr list --label LABEL-NAME</code> 列出具有特定标签的打开拉取请求。 输入 <code>gh search prs --review-requested=@me --state=open</code> 列出被要求审阅的拉取请求。</p>
+<p>若要创建拉取请求，输入 <code>gh pr create</code>，然后按照屏幕说明进行操作。 有关详细信息，请参阅“<a href="https://docs.github.com/zh/pull-requests/how-tos/create-pull-requests/creating-a-pull-request?tool=cli#creating-the-pull-request" rel="noopener" target="_blank">创建拉取请求</a>”。</p>
+<h3><a href="#working-with-codespaces">处理 codespace<span></span></a></h3>
+<p>若要创建新的 codespace，输入 <code>gh codespace create</code>，然后按照屏幕说明进行操作。</p>
+<p>若要显示现有 codespace，输入 <code>gh codespace list</code>。 要在 VS Code 的 Web 版本中打开代码空间，请输入 <code>gh codespace code -w</code> 并选择一个代码空间。</p>
+<p>在这些命令中，可以用 <code>cs</code> 替代 <code>codespace</code>。</p>
+<h2><a href="#getting-help">获取帮助<span></span></a></h2>
+<p>输入 <code>gh</code> 以查看可使用的顶级 GitHub CLI 命令提示。 例如 <code>issue</code>、<code>pr</code>、<code>repo</code> 等。</p>
+<p>对于每个命令和每个附属子命令，可以追加 <code>--help</code> 标志了解其用法。 例如 <code>gh issue --help</code> 或 <code>gh issue create --help</code>。</p>
+<h2><a href="#customizing-github-cli">定制 GitHub CLI<span></span></a></h2>
+<p>可以更改配置设置并添加别名或扩展，使 GitHub CLI 工作方式最适合你。</p>
+<ul>
+<li>
+<p>输入 <code>gh config set SUBCOMMANDS</code> 以配置 GitHub CLI 的设置，将 <code>SUBCOMMANDS</code> 替换为您要调整的设置。</p>
+<p>例如，可以指定命令要求编辑文本时 GitHub CLI 使用的文本编辑器，例如在为要创建的新问题添加正文文本时。 若要将首选文本编辑器设置为 Visual Studio Code 输入 <code>gh config set editor "code -w"</code>。 本示例中的 <code>-w</code>（或 <code>--wait</code>）标志会使该命令先等待文件在 Visual Studio Code 中被关闭，然后再继续在终端中执行下一步操作。</p>
+<p>有关详细信息，请参阅 <a href="https://cli.github.com/manual/gh_config_set" rel="noopener" target="_blank"><code>gh config set</code></a>。</p>
+</li>
+<li>
+<p>为通常运行的命令定义别名。 例如，如果运行 <code>gh alias set prd "pr create --draft"</code>，则你可以运行 <code>gh prd</code> 以快速打开草稿拉取请求。 有关详细信息，请参阅 <a href="https://cli.github.com/manual/gh_alias" rel="noopener" target="_blank"><code>gh alias</code></a>。</p>
+</li>
+<li>
+<p>创建或添加带有 GitHub CLI 扩展的自定义命令。 有关详细信息，请参阅 <a href="https://docs.github.com/zh/github-cli/github-cli/using-github-cli-extensions" rel="noopener" target="_blank">使用 GitHub 命令行工具 (CLI) 扩展</a> 和 <a href="https://docs.github.com/zh/github-cli/github-cli/creating-github-cli-extensions" rel="noopener" target="_blank">创建 GitHub CLI 扩展</a>。</p>
+</li>
+</ul>
+<h2><a href="#using-github-cli-with-multiple-accounts">使用多个账户登录 GitHub CLI<span></span></a></h2>
+<p>如果在同一 GitHub 平台上有多个帐户，例如 GitHub.com，可以向每个帐户进行身份验证，并使用 <code>gh auth switch</code> 命令在它们之间切换。 请参阅手册中的 GitHub CLI。</p>
+<p>如果您需要在多个 GitHub CLI 平台上使用 GitHub，例如在 GitHub.com 上的个人账户以及在 托管用户帐户 上的 GHE.com，请参阅 <a href="https://docs.github.com/zh/github-cli/github-cli/using-multiple-accounts" rel="noopener" target="_blank">跨 GitHub 平台使用 GitHub CLI</a>。</p>
+<h2><a href="#further-reading">其他阅读材料<span></span></a></h2>
+<ul>
+<li><a href="https://docs.github.com/zh/github-cli/github-cli/authenticating-with-github-cli" rel="noopener" target="_blank">使用 GitHub CLI 进行身份验证</a></li>
+<li><a href="https://docs.github.com/zh/github-cli/github-cli/github-cli-reference" rel="noopener" target="_blank">GitHub CLI 参考文档</a></li>
+<li><a href="https://cli.github.com/manual/gh" rel="noopener" target="_blank">
+GitHub CLI 在线手册</a></li>
+</ul></div></div></div></div></div>
+    </article>
+    <div class="srcbar">原文来源：<a href="https://docs.github.com/zh/github-cli/github-cli/quickstart" target="_blank" rel="noopener">https://docs.github.com/zh/github-cli/github-cli/quickstart</a></div>
+    <footer class="foot">开源协作工具链文档汇总 · 由 Marvis 自动汇总生成</footer>
+  </main>
+</div>
+<div class="mask" id="mask"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

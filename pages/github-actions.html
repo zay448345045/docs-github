@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GitHub Actions 工作流 · 开源协作工具链文档汇总</title>
+<meta name="description" content="workflow 语法、触发器、权限">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="目录">☰</button>
+  <a class="brand" href="../index.html">开源协作工具链文档汇总</a>
+  <button class="search-btn" id="searchBtn" aria-label="搜索">搜索</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><h4>导航</h4><a href="../index.html">首页</a>
+<h4>GitHub 工具链</h4>
+<a href="../pages/github-gh-help.html">gh CLI 完整帮助</a>
+<a href="../pages/github-cli.html">GitHub CLI 概览</a>
+<a href="../pages/github-auth.html">管理个人访问令牌 - GitHub 文档</a>
+<h4>GitHub REST API</h4>
+<a href="../pages/github-rest-index.html">GitHub REST API 文档 - GitHub 文档</a>
+<a href="../pages/github-rest-auth.html">对 REST API 进行身份验证 - GitHub 文档</a>
+<a href="../pages/github-rest-repos.html">REST · 仓库 Repos</a>
+<a href="../pages/github-rest-contents.html">REST · 仓库内容 Contents</a>
+<a href="../pages/github-rest-releases.html">REST · Releases</a>
+<h4>Pages & Actions</h4>
+<a href="../pages/github-pages-index.html">GitHub Pages 概览</a>
+<a href="../pages/github-actions.html" class="on">GitHub Actions 工作流</a>
+<h4>AtomGit / GitCode 工具链</h4>
+<a href="../pages/atomgit-ag-help.html">ag CLI 完整帮助</a>
+<a href="../pages/atomgit-start.html">产品介绍 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-help-home.html">GitCode 帮助中心</a>
+<h4>AtomGit API 接口</h4>
+<a href="../pages/atomgit-apis.html">GitCode API 文档入口</a>
+<a href="../pages/atomgit-api-doc.html">OpenAPI 使用入门</a>
+<a href="../pages/atomgit-api-get-api-v-5-org-owner-kanban-list.html">获取组织看板列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-orgs-org-repos.html">获取组织项目列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-branches.html">获取项目所有分支 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-commits.html">获取仓库所有提交 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-hooks.html">列出仓库的WebHooks</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-milestones.html">获取仓库所有里程碑 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-pulls.html">获取项目Pull Request列表</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-tags.html">列出项目所有的tags | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-search-users.html">搜索用户 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-user-username-starred.html">列出用户 star 了的仓库</a>
+<a href="../pages/atomgit-api-get-api-v-8-enterprises-enterprise-members-username.html">获取企业的一个成员 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-index.html">gitcode-docs-5.0 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-oauth.html">OAuth 文档 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-chat-completions.html">文本生成 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-orgs-org-repos.html">创建仓库 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-issues.html">创建Issue | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-ai-review-skills.html">添加项目 AI Review Skill</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-discuss.html">创建仓库讨论 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-releases.html">创建仓库Release | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-8-repos-owner-repo-actions-runs-run-id-stop.html">停止运行中的流水线实例 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-collaborators-username.html">添加项目成员或更新项目成员权限</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-project-labels.html">替换所有仓库标签 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-release_.html">OpenAPI 更新记录</a></aside>
+  <main class="content">
+    <div class="crumb">Pages & Actions / GitHub Actions 工作流</div>
+    <article class="doc">
+<div><div><div><div><div><h1>GitHub Actions 文档</h1><div><div><p>在GitHub Actions存储库中直接自动化、自定义并执行您的软件开发工作流。 您可以发现、创建和共享操作以执行您喜欢的任何作业（包括 CI/CD），并将操作合并到完全自定义的工作流程中。</p></div></div><div><section><a href="https://docs.github.com/zh/actions/get-started/understand-github-actions" rel="noopener" target="_blank"><span><span>概述</span></span></a><a href="https://docs.github.com/zh/actions/get-started/quickstart" rel="noopener" target="_blank"><span><span>快速入门</span></span></a></section></div></div></div></div></div><div><div><div><div><h2>建议</h2><div></div></div><div><div><div><h3><a href="https://docs.github.com/zh/actions/get-started/quickstart" rel="noopener" target="_blank">GitHub Actions快速入门</a></h3><p>几分钟内即可试用 GitHub Actions 的核心功能。</p></div></div><div><div><h3><a href="https://docs.github.com/zh/actions/get-started/understand-github-actions" rel="noopener" target="_blank">了解GitHub Actions</a></h3><p>了解关于GitHub Actions的核心概念和基本术语的基础知识。</p></div></div><div><div><h3><a href="https://docs.github.com/zh/actions/how-tos/manage-runners/github-hosted-runners/use-github-hosted-runners" rel="noopener" target="_blank">使用 GitHub 托管的运行器</a></h3><p>您可以将作业分配到由 GitHub 托管的虚拟机上运行。</p></div></div></div></div></div></div><div><div><div><div><h2>文章</h2><div><div><div></div></div><div></div></div></div><div><div><div><div><span><span>Secure your workflows</span></span></div><h3><a href="https://docs.github.com/zh/actions/reference/security/securely-using-pull_request_target" rel="noopener" target="_blank">安全地使用 pull_request_target</a></h3><p>了解pull_request_target事件的安全风险。</p></div></div><div><div><div><span><span>Secure your workflows</span></span></div><h3><a href="https://docs.github.com/zh/actions/reference/security/secure-use" rel="noopener" target="_blank">安全使用指南</a></h3><p>编写工作流和使用 GitHub Actions 功能的安全做法。</p></div></div><div><div><div><span><span>Secure your workflows</span></span></div><h3><a href="https://docs.github.com/zh/actions/concepts/security/compromised-runners" rel="noopener" target="_blank">被入侵的运行器</a></h3><p>了解与遭入侵的 GitHub Actions 运行器相关的安全风险。</p></div></div><div><div><div><span><span>Write workflows</span></span></div><h3><a href="https://docs.github.com/zh/actions/concepts/workflows-and-actions/variables" rel="noopener" target="_blank">变量</a></h3><p>了解工作流中的 GitHub Actions 变量。</p></div></div><div><div><div><span><span>Write workflows</span></span></div><h3><a href="https://docs.github.com/zh/actions/reference/workflows-and-actions/variables" rel="noopener" target="_blank">变量参考</a></h3><p>查找有关 GitHub Actions 工作流中受支持的变量、命名约定、限制和上下文的信息。</p></div></div><div><div><div><span><span>Write workflows</span></span></div><h3><a href="https://docs.github.com/zh/actions/concepts/workflows-and-actions/expressions" rel="noopener" target="_blank">表达式</a></h3><p>你可以对工作流和操作中的表达式求值。</p></div></div><div><div><div><span><span>Write workflows</span></span></div><h3><a href="https://docs.github.com/zh/actions/concepts/workflows-and-actions/concurrency" rel="noopener" target="_blank">并发</a></h3><p>了解如何同时运行工作流和作业。</p></div></div><div><div><div><span><span>Migrate to GitHub Actions</span></span></div><h3><a href="https://docs.github.com/zh/actions/reference/github-actions-importer/supplemental-arguments-and-settings" rel="noopener" target="_blank">补充参数和设置</a></h3><p>GitHub Actions Importer 有多个补充参数和设置，可根据需要定制迁移过程。</p></div></div><div><div><div><span><span>Deploy to environments</span></span></div><h3><a href="https://docs.github.com/zh/actions/how-tos/deploy/deploy-to-third-party-platforms/amazon-elastic-container-service" rel="noopener" target="_blank">部署到 Amazon Elastic Container Service</a></h3><p>了解如何在持续部署 (CD) 工作流中将项目部署到 Amazon Elastic Container Service (ECS)。</p></div></div></div><div><div>显示 208 的 1-9</div></div></div></div></div></div>
+    </article>
+    <div class="srcbar">原文来源：<a href="https://docs.github.com/zh/actions" target="_blank" rel="noopener">https://docs.github.com/zh/actions</a></div>
+    <footer class="foot">开源协作工具链文档汇总 · 由 Marvis 自动汇总生成</footer>
+  </main>
+</div>
+<div class="mask" id="mask"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

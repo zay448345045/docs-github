@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OpenAPI 使用入门 · 开源协作工具链文档汇总</title>
+<meta name="description" content="认证方式、限流、请求示例">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="目录">☰</button>
+  <a class="brand" href="../index.html">开源协作工具链文档汇总</a>
+  <button class="search-btn" id="searchBtn" aria-label="搜索">搜索</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><h4>导航</h4><a href="../index.html">首页</a>
+<h4>GitHub 工具链</h4>
+<a href="../pages/github-gh-help.html">gh CLI 完整帮助</a>
+<a href="../pages/github-cli.html">GitHub CLI 概览</a>
+<a href="../pages/github-auth.html">管理个人访问令牌 - GitHub 文档</a>
+<h4>GitHub REST API</h4>
+<a href="../pages/github-rest-index.html">GitHub REST API 文档 - GitHub 文档</a>
+<a href="../pages/github-rest-auth.html">对 REST API 进行身份验证 - GitHub 文档</a>
+<a href="../pages/github-rest-repos.html">REST · 仓库 Repos</a>
+<a href="../pages/github-rest-contents.html">REST · 仓库内容 Contents</a>
+<a href="../pages/github-rest-releases.html">REST · Releases</a>
+<h4>Pages & Actions</h4>
+<a href="../pages/github-pages-index.html">GitHub Pages 概览</a>
+<a href="../pages/github-actions.html">GitHub Actions 工作流</a>
+<h4>AtomGit / GitCode 工具链</h4>
+<a href="../pages/atomgit-ag-help.html">ag CLI 完整帮助</a>
+<a href="../pages/atomgit-start.html">产品介绍 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-help-home.html">GitCode 帮助中心</a>
+<h4>AtomGit API 接口</h4>
+<a href="../pages/atomgit-apis.html">GitCode API 文档入口</a>
+<a href="../pages/atomgit-api-doc.html" class="on">OpenAPI 使用入门</a>
+<a href="../pages/atomgit-api-get-api-v-5-org-owner-kanban-list.html">获取组织看板列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-orgs-org-repos.html">获取组织项目列表 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-branches.html">获取项目所有分支 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-commits.html">获取仓库所有提交 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-hooks.html">列出仓库的WebHooks</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-milestones.html">获取仓库所有里程碑 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-pulls.html">获取项目Pull Request列表</a>
+<a href="../pages/atomgit-api-get-api-v-5-repos-owner-repo-tags.html">列出项目所有的tags | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-search-users.html">搜索用户 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-get-api-v-5-user-username-starred.html">列出用户 star 了的仓库</a>
+<a href="../pages/atomgit-api-get-api-v-8-enterprises-enterprise-members-username.html">获取企业的一个成员 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-index.html">gitcode-docs-5.0 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-oauth.html">OAuth 文档 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-chat-completions.html">文本生成 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-orgs-org-repos.html">创建仓库 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-issues.html">创建Issue | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-ai-review-skills.html">添加项目 AI Review Skill</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-discuss.html">创建仓库讨论 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-5-repos-owner-repo-releases.html">创建仓库Release | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-post-api-v-8-repos-owner-repo-actions-runs-run-id-stop.html">停止运行中的流水线实例 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-collaborators-username.html">添加项目成员或更新项目成员权限</a>
+<a href="../pages/atomgit-api-put-api-v-5-repos-owner-repo-project-labels.html">替换所有仓库标签 | AtomGit 帮助文档</a>
+<a href="../pages/atomgit-api-release_.html">OpenAPI 更新记录</a></aside>
+  <main class="content">
+    <div class="crumb">AtomGit API 接口 / OpenAPI 使用入门</div>
+    <article class="doc">
+
+<div>
+<div>
+<div>
+<div>
+
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+
+</div>
+</div>
+</div>
+<div>
+<article>
+<a></a>
+<label>
+
+</label>
+<div>
+<a></a><a></a><h1>AtomGit 开放平台<a href="#atomgit-open-platform">¶</a></h1>
+<p>通过开放 API 接入 AtomGit 的代码托管与协作能力，为开发者和 AI 智能体提供统一的接口文档。</p>
+
+<div>
+<!-- ============ 第 1 节：开始使用 ============ -->
+<div>
+<div>开始使用</div>
+<div>
+<a href="guide/1.quick-start.html">
+<div>
+<span></span>
+<span>快速开始</span>
+</div>
+<div>面向 AI Agent 的接入指引、API Host 与多域名、发起第一个请求</div>
+</a>
+<a href="guide/2.auth.html">
+<div>
+<span></span>
+<span>鉴权</span>
+</div>
+<div>令牌的使用方式、公开数据访问与权限范围</div>
+</a>
+<a href="guide/3.errors.html">
+<div>
+<span></span>
+<span>错误处理</span>
+</div>
+<div>错误响应格式、常见状态码与重试策略</div>
+</a>
+</div>
+</div>
+<!-- ============ 第 2 节：API 参考 ============ -->
+<div>
+<div>API 参考</div>
+<div>
+<a href="1.repositories/overview.html">
+<div>
+<span></span>
+<span>仓库</span>
+</div>
+<div>仓库创建与设置、文件读写、Fork 与同步、成员权限、统计</div>
+<div>44 个接口</div>
+</a>
+<a href="2.branch/overview.html">
+<div>
+<span></span>
+<span>Branch</span>
+</div>
+<div>分支的创建与删除、保护分支规则</div>
+<div>8 个接口</div>
+</a>
+<a href="3.issues/overview.html">
+<div>
+<span></span>
+<span>Issue</span>
+</div>
+<div>创建与更新 Issue、评论、标签、表态与关联分支</div>
+<div>28 个接口</div>
+</a>
+<a href="4.search/overview.html">
+<div>
+<span></span>
+<span>搜索</span>
+</div>
+<div>搜索仓库、Issue 和用户</div>
+<div>4 个接口</div>
+</a>
+<a href="5.pull_requests/overview.html">
+<div>
+<span></span>
+<span>Pull Request</span>
+</div>
+<div>创建、评审、测试与合并 Pull Request</div>
+<div>45 个接口</div>
+</a>
+<a href="6.commit/overview.html">
+<div>
+<span></span>
+<span>Commit</span>
+</div>
+<div>提交查询、对比与 diff、贡献统计、提交评论</div>
+<div>12 个接口</div>
+</a>
+<a href="7.tag/overview.html">
+<div>
+<span></span>
+<span>Tag</span>
+</div>
+<div>标签的创建与删除、保护标签规则</div>
+<div>8 个接口</div>
+</a>
+<a href="8.labels/overview.html">
+<div>
+<span></span>
+<span>Labels</span>
+</div>
+<div>任务标签的定义、批量替换与 Issue 标签</div>
+<div>8 个接口</div>
+</a>
+<a href="9.milestone/overview.html">
+<div>
+<span></span>
+<span>里程碑</span>
+</div>
+<div>里程碑的创建、查询、更新与删除</div>
+<div>5 个接口</div>
+</a>
+<a href="10.users/overview.html">
+<div>
+<span></span>
+<span>用户</span>
+</div>
+<div>用户资料、公钥与邮箱、Namespace、Star 与 Watch</div>
+<div>22 个接口</div>
+</a>
+<a href="11.organizations/overview.html">
+<div>
+<span></span>
+<span>组织</span>
+</div>
+<div>组织创建与资料、成员、自定义角色</div>
+<div>17 个接口</div>
+</a>
+<a href="12.webhooks/overview.html">
+<div>
+<span></span>
+<span>Webhooks</span>
+</div>
+<div>Webhook 的增删改查与测试投递</div>
+<div>6 个接口</div>
+</a>
+<a href="13.member/overview.html">
+<div>
+<span></span>
+<span>Member</span>
+</div>
+<div>仓库协作者的添加、移除与权限查询</div>
+<div>6 个接口</div>
+</a>
+<a href="14.release/overview.html">
+<div>
+<span></span>
+<span>Release</span>
+</div>
+<div>Release 的创建与更新、附件上传与下载</div>
+<div>9 个接口</div>
+</a>
+<a href="15.enterprise/overview.html">
+<div>
+<span></span>
+<span>Enterprise</span>
+</div>
+<div>企业成员与角色、里程碑、标签与 Issue 字段</div>
+<div>18 个接口</div>
+</a>
+<a href="16.dashboard/overview.html">
+<div>
+<span></span>
+<span>Dashboard</span>
+</div>
+<div>组织看板、看板条目与工作项状态</div>
+<div>7 个接口</div>
+</a>
+<a href="17.actions/overview.html">
+<div>
+<span></span>
+<span>Actions</span>
+</div>
+<div>流水线、运行记录、日志、Artifact 与 Runner</div>
+<div>27 个接口</div>
+</a>
+<a href="18.discussion/overview.html">
+<div>
+<span></span>
+<span>讨论</span>
+</div>
+<div>仓库和组织讨论、评论与回复</div>
+<div>22 个接口</div>
+</a>
+<a href="19.oauth2.0/overview.html">
+<div>
+<span></span>
+<span>OAuth2.0</span>
+</div>
+<div>第三方应用通过 OAuth 获取或刷新令牌</div>
+<div>1 个接口</div>
+</a>
+<a href="20.ai_hub/overview.html">
+<div>
+<span></span>
+<span>AI能力</span>
+</div>
+<div>文本生成、语音识别、目标检测与视频生成</div>
+<div>11 个接口</div>
+</a>
+<a href="./ai_review/overview.html">
+<div>
+<span></span>
+<span>Ai Review</span>
+</div>
+<div>Ai Review能力相关接口</div>
+<div>5 个接口</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+
+<p>
+    本页原文 Markdown：<a href="https://atomgit.com/gitcode-dev/atomgit-api-doc/blob/main/docs/index.md" rel="noopener" target="_blank">在 AtomGit 查看</a><span>·</span>内容源自开源项目 <a href="https://atomgit.com/gitcode-dev/atomgit-api-doc" rel="noopener" target="_blank">gitcode-dev/atomgit-api-doc</a>
+</p>
+</article>
+</div>
+
+</div>
+
+
+    </article>
+    <div class="srcbar">原文来源：<a href="https://atomgit-api-doc.atomgit.com/index.html" target="_blank" rel="noopener">https://atomgit-api-doc.atomgit.com/index.html</a></div>
+    <footer class="foot">开源协作工具链文档汇总 · 由 Marvis 自动汇总生成</footer>
+  </main>
+</div>
+<div class="mask" id="mask"></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
